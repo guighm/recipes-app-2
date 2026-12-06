@@ -1,86 +1,76 @@
-# recipes-app-2 — Frontend
+# Frontend — Recipe Notebook
 
-SPA em React 19 + TypeScript + Vite para gerenciamento de receitas. Frontend do monorepo `recipes-app-2` — o backend (NestJS + Postgres) fica em [`../backend`](../backend).
+SPA em React 19 + TypeScript + Vite, frontend do monorepo `recipes-app-2` (API NestJS em `../backend`). Detalhes de arquitetura e comandos de dev/build/lint: [`AGENTS.md`](./AGENTS.md).
 
-## Stack
+## Testes E2E (Playwright)
 
-| Camada | Ferramenta |
-|---|---|
-| UI | React 19 + TypeScript (~6.0) |
-| Build | Vite 8 |
-| Estilo | Tailwind CSS v4 (tema "@theme" em `src/app/globals.css`) |
-| Roteamento | React Router v8 (`createBrowserRouter`) |
-| Dados servidor | TanStack Query v5 |
-| Estado (auth) | Zustand v5 |
-| Formulários | react-hook-form + zod v4 (`@hookform/resolvers`) |
-| Componentes primitivos | `@base-ui/react` (wrappers em `core/components/ui/`) |
-| Linter | oxlint (não há ESLint/Prettier) |
-| Pacotes | pnpm (fixado via `packageManager`, 12.18) |
+Suíte de testes funcionais de UI cobrindo **3 fluxos críticos** do sistema (com cenários negativos em cada um):
 
-## Comandos
+| Arquivo | Fluxo |
+| --- | --- |
+| `tests/auth.spec.ts` | **Cadastro, login e logout** — criação de conta via UI, login válido + logout pelo menu, recusa de senha incorreta, validação client-side do login/senha fraca, e-mail duplicado (409) e proteção de rota (`PrivateRoute`). |
+| `tests/recipes.spec.ts` | **Criar receita** — publicação via formulário, persistência visível no caderno, bloqueio de envio com campos vazios. |
+| `tests/recipes.spec.ts` | **Detalhe, ingredientes, passos e exclusão** — adicionar ingrediente/passo pelos dialogs, exclusão com confirmação destrutiva (verificada também no backend) e aviso de *sign in* para visitantes na `/recipe/:id`. |
 
-```bash
-pnpm install    # instalar dependências
-pnpm dev        # dev server em http://localhost:5173
-pnpm build      # type-check (tsc -b) + build de produção → dist/
-pnpm preview    # servir o build de produção
-pnpm lint       # oxlint
-```
+### Pré-requisitos
 
-Não há testes configurados. A porta **5173** do dev server é a origem esperada no `ALLOWED_ORIGIN` do backend — não troque sem ajustar o backend. (A porta não é `strictPort`: se a 5173 estiver ocupada, o Vite sobe em outra e o CORS quebra silenciosamente.)
+Os testes exercitam a stack inteira (frontend + API + banco), então precisam dela rodando:
 
-## Configuração
+1. **Postgres dev + backend**
+   ```bash
+   # pela raiz do monorepo (Postgres 5432 + backend 3000)
+   docker compose up -d --wait backend
+   # ou, sem Docker: Postgres na 5432 e depois
+   cd apps/backend && pnpm start:dev   # roda migrations + seed do admin no boot
+   ```
+2. **Frontend** — não precisa subir manualmente: o `webServer` da config Playwright executa `pnpm dev` sozinho (e reusa um servidor já rodando na 5173, fora de CI). Se o `VITE_API_URL` do `.env` apontar para outra porta, ajuste — em dev há fallback para `http://localhost:3000`.
 
-Copie `.env.example` → `.env`:
+Variáveis de ambiente opcionais (defaults entre parênteses):
 
-```bash
-VITE_API_URL=http://localhost:3000
-```
+- `E2E_BASE_URL` (`http://localhost:5173`) — URL do frontend visível ao navegador.
+- `E2E_API_URL` (`http://localhost:3000`) — URL do backend visível ao navegador.
 
-> ⚠️ `VITE_API_URL` é embutido no bundle **em tempo de build**. Alterações em runtime não têm efeito; no Docker é passado como `--build-arg`. Deve apontar para a URL visível ao **navegador**, não para um hostname interno da rede Docker.
-
-## Estrutura
-
-```
-src/
-├── app/            # entrada (main.tsx, providers) + globals.css (tema)
-├── core/           # código transversal às features
-│   ├── components/         # layout (Header, Footer…) + components/ui/ (design system)
-│   ├── config/api/         # cliente HTTP (apiFetch, ApiError, getToken, resolveAssetUrl) + errorMessages
-│   ├── layouts/            # MainLayout
-│   ├── pages/              # NotFoundPage
-│   ├── router/             # routes.tsx (createBrowserRouter)
-│   └── validation/         # regras de email/senha compartilhadas
-└── features/       # código por domínio (components/, pages/, types/, stores/)
-    ├── account/            # conta (AccountPage)
-    ├── auth/               # login, registro, useAuthStore (Zustand), PrivateRoute
-    └── recipes/            # home, detalhe e criação de receitas
-```
-
-- Alias de import: `@/*` → `src/*` (imports internos de feature usam caminho relativo).
-- Features novas seguem o padrão `features/<nome>/{components,pages,types,stores}`.
-- Componentes de UI primitivos (Button, Input, Dialog, Select, Toaster…) ficam em `core/components/ui/` — prefira reusá-los a criar elementos brutos.
-
-## API e autenticação
-
-- Todo acesso ao backend passa por `apiFetch` (`src/core/config/api/api.ts`): injeta `Authorization: Bearer` do localStorage (`TOKEN_KEY = 'jwt'`), serializa JSON e decodifica erros no formato do NestJS (`body.message` string ou array), lançando `ApiError` com `status`. **Não usar `fetch` direto** — inclusive uploads: com body `FormData` o `apiFetch` pula o `Content-Type` (o browser monta o multipart), então o avatar também passa por ele.
-- Assets/imagens vindos da API passam por `resolveAssetUrl`; mensagens de erro 401/403 dos forms vêm de `errorMessages` (`core/config/api/`).
-- Estado de auth: `useAuthStore` (`features/auth/stores/auth.ts`); em 401 em `/auth/me` o store faz logout automático — via `fetchCurrentUser`, chamado on-mount no `MainLayout`, então ocorre na carga de qualquer página quando o token expira.
-- Rotas protegidas envolvem as páginas com `<PrivateRoute>` (`features/auth`) — exceção: `/recipe/:id` se auto-protege dentro da página (usuário deslogado vê "Sign in to view the recipe").
-- Constantes de validação em `core/validation/` espelham as regras do backend — mantenha sincronizadas.
-
-## Docker
+### Execução
 
 ```bash
-docker compose up --build          # só o frontend (5173 → nginx na 8080)
+pnpm install
+pnpm exec playwright install --with-deps   # apenas na primeira vez: baixa os browsers
+pnpm test:e2e          # roda a suíte (chromium + firefox)
+pnpm test:e2e --headed # vendo o browser
+pnpm exec playwright show-report   # relatório HTML detalhado
 ```
 
-Para subir a **stack completa** (frontend + backend + Postgres), use o `compose.yaml` da raiz do monorepo (`cp .env.example .env` + `docker compose up -d --wait`) — ele inclui este compose e o do backend via `include:` e é o único ponto de entrada da stack inteira.
+Filtros úteis: `pnpm test:e2e tests/auth.spec.ts` (um arquivo), `--project=chromium` (um browser), `-g "exclui"` (um teste pelo nome).
 
-- Multi-stage: build com `node:24-alpine` + pnpm (corepack, `pnpm fetch` para cache), servido por `nginxinc/nginx-unprivileged:1.28-alpine` na porta **8080**, com healthcheck.
-- A imagem já roda como usuário comum (uid 101) e `no-new-privileges` está habilitado — **preserve esse hardening** ao alterar o `Dockerfile` ou o `compose.yaml`.
+### O que a suíte garante
 
-## Documentação de apoio
+- **Isolamento**: cada teste cria (via API) um usuário com e-mail único e o **apaga no fim** — em sucesso ou falha — junto de receitas/ingredientes/passos em cascata. Os testes são independentes e rodam em paralelo.
+- **Mensagens amigáveis**: se o backend não estiver de pé, a suíte falha no `globalSetup` com as instruções para subir a stack.
+- **Seletor estável e sem esperas fixas**: forms são escopados pelo botão que só existe neles (os dois painéis de auth ficam montados), cards por título gerado, diálogos por `role` — e todas as asserções usam auto-waiting do Playwright.
+- **Evidência**: ao final há relatório HTML (`playwright-report/`) e JUnit XML (`test-results/e2e-junit.xml`); em falhas, trace e screenshot são capturados automaticamente.
 
-- **[AGENTS.md](AGENTS.md)** — instruções detalhadas de arquitetura e convenções para agentes de IA e novos contribuidores.
-- Backend e API: [`../backend`](../backend).
+### CI
+
+`.github/workflows/playwright.yml` roda a suíte a cada push/PR em `trunk`: sobe um serviço Postgres, inicia o backend com migrations, instala os browsers e publica o relatório HTML como artefato do job.
+
+## Rastreabilidade (Entrega Única)
+
+Tabela que liga cada teste automatizado desta suíte ao requisito funcional (RF) que ele verifica — os casos são novos em relação à Entrega 1, então vinculam ao requisito, conforme o enunciado da Entrega Única.
+
+| # | Teste automatizado | Requisito verificado | Arquivo |
+| --- | --- | --- | --- |
+| T01 | Cadastra uma conta nova e cai na tela de login | RF-01 Cadastro de usuário (com redirecionamento para o login, sem auto-login) | `tests/auth.spec.ts` |
+| T02 | Bloqueia cadastro com senha abaixo da política | RF-01 Cadastro de usuário (validação client-side da senha) | `tests/auth.spec.ts` |
+| T03 | Recusa cadastro de e-mail já registrado | RF-01 Cadastro de usuário (cenário negativo: e-mail duplicado → 409) | `tests/auth.spec.ts` |
+| T04 | Entra com credenciais válidas e desloga pelo menu da conta | RF-02 Login · RF-03 Logout | `tests/auth.spec.ts` |
+| T05 | Recusa senha incorreta com mensagem clara | RF-02 Login (cenário negativo: credencial inválida) | `tests/auth.spec.ts` |
+| T06 | Valida o login: sem envio vazio e erros por campo ao tocar | RF-02 Login (validação client-side do formulário) | `tests/auth.spec.ts` |
+| T07 | Redireciona rota protegida para o login quando deslogado | RF-04 Proteção de rotas autenticadas (`PrivateRoute`) | `tests/auth.spec.ts` |
+| T08 | Publica uma receita nova e a vê no caderno | RF-06 Criar receita · RF-05 Listar receitas no caderno | `tests/recipes.spec.ts` |
+| T09 | Impede publicar receita com campos obrigatórios vazios | RF-06 Criar receita (validação client-side do formulário) | `tests/recipes.spec.ts` |
+| T10 | Adiciona ingrediente e passo à receita criada | RF-07 Registrar ingredientes e passos da receita | `tests/recipes.spec.ts` |
+| T11 | Exclui uma receita com confirmação explícita | RF-08 Excluir receita (confirmação destrutiva; 404 depois da exclusão) | `tests/recipes.spec.ts` |
+| T12 | Página de detalhe pede login para visitantes | RF-04 Proteção de rotas (auto-proteção de `/recipe/:id`) | `tests/recipes.spec.ts` |
+
+> A suíte de **API** (≥5 endpoints) desta cobertura é feita em ferramenta própria (Postman/Newman ou pytest) — esta tabela rastreia somente a suíte de UI em Playwright.
+
