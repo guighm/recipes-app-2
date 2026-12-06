@@ -1,0 +1,208 @@
+Running your collection...
+postman
+
+Entrega Única — Testes de API (recipes-app)
+
+Folder Setup e cadastro
+Sub-folder R01 — POST /users/register (usuário A)
+
+  POST http://localhost:3000/users/register [201 Created, 538 B, 70 ms]
+  Pass  returns 201 Created
+  Pass  body has the documented user fields
+  Pass  201 sets Location header to /users/:id
+
+Sub-folder R02 — POST /users/register (usuário B, usado nos testes de amizade e de propriedade)
+
+  POST http://localhost:3000/users/register [201 Created, 538 B, 65 ms]
+  Pass  returns 201 Created
+  Pass  saves userIdB for the friends/ownership tests
+
+Sub-folder R03 — POST /auth/login (usuário B, guarda token para o cenário de 403)
+
+  POST http://localhost:3000/auth/login [200 OK, 602 B, 62 ms]
+  Pass  returns 200 with a JWT-like accessToken
+
+Sub-folder U04 — POST /users/register com e-mail duplicado (erro 409)
+
+  POST http://localhost:3000/users/register [409 Conflict, 421 B, 4 ms]
+  Pass  returns 409 Conflict
+
+Folder Autenticação
+Sub-folder R04 — POST /auth/login com credenciais válidas
+
+  POST http://localhost:3000/auth/login [200 OK, 602 B, 63 ms]
+  Pass  returns 200 with JWT payload
+
+Sub-folder R05 — POST /auth/login com senha errada (erro 401)
+
+  POST http://localhost:3000/auth/login [401 Unauthorized, 394 B, 62 ms]
+  Pass  returns 401 Unauthorized
+
+Sub-folder R06 — GET /auth/me (usuário autenticado)
+
+  GET http://localhost:3000/auth/me [200 OK, 512 B, 4 ms]
+  Pass  returns 200 with the profile of the authenticated user
+
+Sub-folder G01 — GET /auth/me sem token (erro 401)
+
+  GET http://localhost:3000/auth/me [401 Unauthorized, 394 B, 2 ms]
+  Pass  rejects the request without a bearer token
+  Pass  does not leak any user data
+
+Folder Perfil
+Sub-folder R07 — PATCH /users/me (atualiza o nome)
+
+  PATCH http://localhost:3000/users/me [200 OK, 512 B, 6 ms]
+  Pass  returns 200 with the updated name and unchanged e-mail
+
+Sub-folder P01 — PATCH /users/me/password com senha atual errada (erro 401)
+
+  PATCH http://localhost:3000/users/me/password [401 Unauthorized, 434 B, 63 ms]
+  Pass  returns 401 when currentPassword is wrong
+
+Sub-folder P02 — PATCH /users/me/password com senha repetida (erro 409)
+
+  PATCH http://localhost:3000/users/me/password [409 Conflict, 460 B, 122 ms]
+  Pass  returns 409 when the new password repeats the current one
+
+Sub-folder P03 — PATCH /users/me/password (troca válida)
+
+  PATCH http://localhost:3000/users/me/password [204 No Content, 240 B, 182 ms]
+  Pass  returns 204 No Content
+
+Sub-folder P04 — POST /auth/login com a nova senha (confirma a troca)
+
+  POST http://localhost:3000/auth/login [200 OK, 602 B, 64 ms]
+  Pass  logs in with the new password
+
+Folder Receitas
+Sub-folder F01 — POST /recipes (receita válida)
+
+  POST http://localhost:3000/recipes [201 Created, 647 B, 5 ms]
+  Pass  returns 201 with the created recipe
+  Pass  the recipe belongs to the authenticated user
+  Pass  201 sets Location header to /recipes/:id
+
+Sub-folder F02 — POST /recipes com imageUrl vazio (erro 400)
+
+  POST http://localhost:3000/recipes [400 Bad Request, 433 B, 3 ms]
+  Pass  returns 400 Bad Request
+  Pass  points the validation error at imageUrl
+
+Sub-folder F03 — GET /recipes (listagem global)
+
+  GET http://localhost:3000/recipes [200 OK, 621 B, 3 ms]
+  Pass  returns 200 with a list containing the created recipe
+
+Sub-folder F04 — GET /recipes/:id (receita existente)
+
+  GET http://localhost:3000/recipes/19 [200 OK, 619 B, 4 ms]
+  Pass  returns 200 with the requested recipe
+
+Sub-folder F05 — GET /recipes/99999999 (erro 404)
+
+  GET http://localhost:3000/recipes/99999999 [404 Not Found, 415 B, 4 ms]
+  Pass  returns 404 Not Found
+
+Sub-folder F06 — DELETE /recipes/:id de outro usuário (erro 403)
+
+  DELETE http://localhost:3000/recipes/19 [403 Forbidden, 425 B, 4 ms]
+  Pass  forbids deleting a recipe owned by another user
+
+Folder Ingredientes e passos
+Sub-folder I01 — POST /ingredients (ingrediente avulso)
+
+  POST http://localhost:3000/ingredients [201 Created, 430 B, 8 ms]
+  Pass  returns 201 with the created ingredient
+  Pass  201 sets Location header to /ingredients/:id
+
+Sub-folder I02 — GET /recipes/:id/ingredients (leitura aninhada prova o vínculo)
+
+  GET http://localhost:3000/recipes/19/ingredients [200 OK, 401 B, 4 ms]
+  Pass  list contains the created ingredient
+
+Sub-folder S01 — POST /steps (passo avulso)
+
+  POST http://localhost:3000/steps [201 Created, 456 B, 5 ms]
+  Pass  returns 201 with the created step
+  Pass  201 sets Location header to /steps/:id
+
+Sub-folder S02 — GET /recipes/:id/steps (leitura aninhada prova o vínculo)
+
+  GET http://localhost:3000/recipes/19/steps [200 OK, 433 B, 4 ms]
+  Pass  list contains the created step
+
+Folder Receitas — remoção pelo dono
+Sub-folder F07 — DELETE /recipes/:id pelo dono
+
+  DELETE http://localhost:3000/recipes/19 [204 No Content, 240 B, 4 ms]
+  Pass  returns 204 No Content
+
+Sub-folder F08 — GET /recipes/:id pós-delete (erro 404)
+
+  GET http://localhost:3000/recipes/19 [404 Not Found, 415 B, 4 ms]
+  Pass  the deleted recipe is really gone
+
+Folder Amizades
+Sub-folder A01 — POST /users/me/friends (adiciona o usuário B)
+
+  POST http://localhost:3000/users/me/friends [201 Created, 428 B, 6 ms]
+  Pass  returns 201 with the friend profile
+
+Sub-folder A02 — POST /users/me/friends com o próprio id (erro 400)
+
+  POST http://localhost:3000/users/me/friends [400 Bad Request, 438 B, 4 ms]
+  Pass  rejects a self-friendship with 400
+
+Sub-folder A03 — GET /users/me/friends (a amizade e nada além dela)
+
+  GET http://localhost:3000/users/me/friends [200 OK, 425 B, 4 ms]
+  Pass  lists exactly the one friendship created
+
+Sub-folder A04 — DELETE /users/me/friends/:friendId
+
+  DELETE http://localhost:3000/users/me/friends/62 [204 No Content, 240 B, 6 ms]
+  Pass  returns 204 No Content
+
+Sub-folder A05 — GET /users/me/friends após a remoção (lista vazia)
+
+  GET http://localhost:3000/users/me/friends [200 OK, 341 B, 3 ms]
+  Pass  the friendship no longer appears
+
+Folder Cleanup
+Sub-folder Z01 — DELETE /users/me (usuário A)
+
+  DELETE http://localhost:3000/users/me [204 No Content, 240 B, 5 ms]
+  Pass  returns 204 No Content
+
+Sub-folder Z02 — GET /auth/me após deletar a conta (erro 404)
+
+  GET http://localhost:3000/auth/me [404 Not Found, 388 B, 4 ms]
+  Pass  the token no longer resolves to a user
+
+Sub-folder Z03 — DELETE /users/me (usuário B)
+
+  DELETE http://localhost:3000/users/me [204 No Content, 240 B, 5 ms]
+  Pass  returns 204 No Content
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  33 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  33 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   2 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                  42 |                  0 |
+----------------------------------------------------------------------
+| total run duration: 1285 ms                                        |
+----------------------------------------------------------------------
+| total data received: 3.45 KB (approx)                              |
+----------------------------------------------------------------------
+| average response time: 26 ms [min: 2 ms, max: 182 ms, s.d.: 40 ms] |
+----------------------------------------------------------------------
+Publishing run details to postman cloud is currently supported only for collections specified via postman collection id or collections belonging to git linked APIs
+Refer: https://go.pstmn.io/postman-cli-faq

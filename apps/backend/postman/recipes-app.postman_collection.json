@@ -1,0 +1,1113 @@
+{
+  "info": {
+    "name": "Entrega Única — Testes de API (recipes-app)",
+    "description": "Suíte de testes funcionais de API do backend NestJS (Entrega Única — VVT).\n\n**Requisitos:** backend em pé em `{{baseUrl}}` (default `http://localhost:3000`) — via `docker compose up` na raiz do monorepo ou `pnpm start:dev` em `apps/backend/`.\n\n**Idempotência:** cada execução cria dois usuários com e-mails derivados do timestamp atual, exercita todos os fluxos e apaga ao final via `DELETE /users/me` — a suíte não depende de estado prévio nem o modifica (fora os registros recém-criados).\n\n**Ordem das requisições importa** (cada teste guarda ids/tokens em variáveis de coleção para os seguintes). Veja a tabela de rastreabilidade no `README.md` desta pasta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}" }]
+  },
+  "variable": [
+    { "key": "accessToken", "value": "" },
+    { "key": "emailA", "value": "" },
+    { "key": "emailB", "value": "" },
+    { "key": "userId", "value": "" },
+    { "key": "userIdB", "value": "" },
+    { "key": "tokenB", "value": "" },
+    { "key": "recipeId", "value": "" },
+    { "key": "passwordA", "value": "Senha@Forte99" },
+    { "key": "newPassword", "value": "Outra@Forte88" },
+    { "key": "nameA", "value": "QA Postman A" },
+    { "key": "nameB", "value": "QA Postman B" },
+    { "key": "avatarA", "value": "https://example.com/avatars/qa-a.png" },
+    { "key": "avatarB", "value": "https://example.com/avatars/qa-b.png" }
+  ],
+  "item": [
+    {
+      "name": "Setup e cadastro",
+      "item": [
+        {
+          "name": "R01 — POST /users/register (usuário A)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// E-mail único por execução: a suíte pode rodar repetidamente sem 409 inesperado.",
+                  "pm.collectionVariables.set('emailA', 'qa.postman.a.' + Date.now() + '@suite.local');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 Created', () => pm.expect(pm.response.code).to.eql(201));",
+                  "pm.test('body has the documented user fields', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.all.keys('id', 'name', 'email', 'avatarUrl', 'createdAt');",
+                  "  pm.expect(body.email).to.eql(pm.collectionVariables.get('emailA'));",
+                  "  pm.expect(body.name).to.eql(pm.collectionVariables.get('nameA'));",
+                  "  pm.expect(Number(body.id)).to.be.greaterThan(0);",
+                  "  pm.expect(Number.isNaN(Date.parse(body.createdAt))).to.be.false;",
+                  "  pm.collectionVariables.set('userId', body.id);",
+                  "});",
+                  "pm.test('201 sets Location header to /users/:id', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.match(/^\\/users\\/\\d+$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{nameA}}\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{passwordA}}\",\n  \"avatarUrl\": \"{{avatarA}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R02 — POST /users/register (usuário B, usado nos testes de amizade e de propriedade)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('emailB', 'qa.postman.b.' + Date.now() + '@suite.local');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 Created', () => pm.expect(pm.response.code).to.eql(201));",
+                  "pm.test('saves userIdB for the friends/ownership tests', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('id');",
+                  "  pm.expect(Number(body.id)).to.not.eql(Number(pm.collectionVariables.get('userId')));",
+                  "  pm.collectionVariables.set('userIdB', body.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{nameB}}\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{passwordA}}\",\n  \"avatarUrl\": \"{{avatarB}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R03 — POST /auth/login (usuário B, guarda token para o cenário de 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with a JWT-like accessToken', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.all.keys('id', 'accessToken');",
+                  "  pm.expect(String(body.accessToken).length).to.be.greaterThan(20);",
+                  "  pm.collectionVariables.set('tokenB', body.accessToken);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{passwordA}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "U04 — POST /users/register com e-mail duplicado (erro 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 409 Conflict', () => {",
+                  "  pm.expect(pm.response.code).to.eql(409);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.statusCode).to.eql(409);",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicado QA\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{passwordA}}\",\n  \"avatarUrl\": \"{{avatarA}}\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "R04 — POST /auth/login com credenciais válidas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with JWT payload', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.all.keys('id', 'accessToken');",
+                  "  pm.expect(Number(body.id)).to.eql(Number(pm.collectionVariables.get('userId')));",
+                  "  pm.expect(String(body.accessToken).split('.').length).to.eql(3);",
+                  "  pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{passwordA}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R05 — POST /auth/login com senha errada (erro 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 401 Unauthorized', () => {",
+                  "  pm.expect(pm.response.code).to.eql(401);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.statusCode).to.eql(401);",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"Errada@Senha999x\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "R06 — GET /auth/me (usuário autenticado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with the profile of the authenticated user', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.all.keys('id', 'name', 'email', 'avatarUrl', 'createdAt');",
+                  "  pm.expect(Number(body.id)).to.eql(Number(pm.collectionVariables.get('userId')));",
+                  "  pm.expect(body.email).to.eql(pm.collectionVariables.get('emailA'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "G01 — GET /auth/me sem token (erro 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('rejects the request without a bearer token', () => {",
+                  "  pm.expect(pm.response.code).to.eql(401);",
+                  "});",
+                  "pm.test('does not leak any user data', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.not.have.property('email');",
+                  "  pm.expect(body).to.not.have.property('id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "auth": { "type": "noauth" },
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Perfil",
+      "item": [
+        {
+          "name": "R07 — PATCH /users/me (atualiza o nome)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with the updated name and unchanged e-mail', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.name).to.eql('QA Renomeado');",
+                  "  pm.expect(body.email).to.eql(pm.collectionVariables.get('emailA'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Renomeado\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P01 — PATCH /users/me/password com senha atual errada (erro 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 401 when currentPassword is wrong', () => {",
+                  "  pm.expect(pm.response.code).to.eql(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Errada@Senha999x\",\n  \"newPassword\": \"{{newPassword}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P02 — PATCH /users/me/password com senha repetida (erro 409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 409 when the new password repeats the current one', () => {",
+                  "  pm.expect(pm.response.code).to.eql(409);",
+                  "  pm.expect(pm.response.json().statusCode).to.eql(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{passwordA}}\",\n  \"newPassword\": \"{{passwordA}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P03 — PATCH /users/me/password (troca válida)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 204 No Content', () => {",
+                  "  pm.expect(pm.response.code).to.eql(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me/password",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "password"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{passwordA}}\",\n  \"newPassword\": \"{{newPassword}}\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "P04 — POST /auth/login com a nova senha (confirma a troca)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('logs in with the new password', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.accessToken).split('.').length).to.eql(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{newPassword}}\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Receitas",
+      "item": [
+        {
+          "name": "F01 — POST /recipes (receita válida)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 with the created recipe', () => {",
+                  "  pm.expect(pm.response.code).to.eql(201);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(Number(body.id)).to.be.greaterThan(0);",
+                  "  pm.expect(body.title).to.eql('Bolo de laranja (QA)');",
+                  "  pm.expect(body.difficulty).to.eql('Fácil');",
+                  "});",
+                  "pm.test('the recipe belongs to the authenticated user', () => {",
+                  "  pm.expect(Number(pm.response.json().userId)).to.eql(Number(pm.collectionVariables.get('userId')));",
+                  "});",
+                  "pm.test('201 sets Location header to /recipes/:id', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.match(/^\\/recipes\\/\\d+$/);",
+                  "  pm.collectionVariables.set('recipeId', pm.response.json().id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/recipes",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bolo de laranja (QA)\",\n  \"description\": \"Receita criada pela suíte de API da Entrega Única.\",\n  \"preparationTime\": 45,\n  \"servings\": 8,\n  \"difficulty\": \"Fácil\",\n  \"imageUrl\": \"https://example.com/images/bolo-de-laranja.jpg\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F02 — POST /recipes com imageUrl vazio (erro 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 400 Bad Request', () => {",
+                  "  pm.expect(pm.response.code).to.eql(400);",
+                  "  pm.expect(pm.response.json().statusCode).to.eql(400);",
+                  "});",
+                  "pm.test('points the validation error at imageUrl', () => {",
+                  "  const message = pm.response.json().message;",
+                  "  pm.expect(message).to.be.an('array');",
+                  "  pm.expect(message.some((m) => String(m).includes('imageUrl'))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/recipes",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Receita inválida (QA)\",\n  \"description\": \"imageUrl vazio deve falhar na validação.\",\n  \"preparationTime\": 10,\n  \"servings\": 2,\n  \"difficulty\": \"Fácil\",\n  \"imageUrl\": \"\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F03 — GET /recipes (listagem global)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with a list containing the created recipe', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const list = pm.response.json();",
+                  "  pm.expect(list).to.be.an('array');",
+                  "  pm.expect(list.length).to.be.greaterThan(0);",
+                  "  pm.expect(list.some((r) => Number(r.id) === Number(pm.collectionVariables.get('recipeId')))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F04 — GET /recipes/:id (receita existente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 with the requested recipe', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(Number(body.id)).to.eql(Number(pm.collectionVariables.get('recipeId')));",
+                  "  pm.expect(body.title).to.eql('Bolo de laranja (QA)');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F05 — GET /recipes/99999999 (erro 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 404 Not Found', () => {",
+                  "  pm.expect(pm.response.code).to.eql(404);",
+                  "  pm.expect(pm.response.json().statusCode).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/99999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "99999999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F06 — DELETE /recipes/:id de outro usuário (erro 403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('forbids deleting a recipe owned by another user', () => {",
+                  "  pm.expect(pm.response.code).to.eql(403);",
+                  "  pm.expect(pm.response.json().statusCode).to.eql(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ingredientes e passos",
+      "item": [
+        {
+          "name": "I01 — POST /ingredients (ingrediente avulso)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 with the created ingredient', () => {",
+                  "  pm.expect(pm.response.code).to.eql(201);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(Number(body.id)).to.be.greaterThan(0);",
+                  "  pm.expect(body.name).to.eql('Farinha de trigo');",
+                  "  pm.expect(body.quantity).to.eql('2 xícaras');",
+                  "});",
+                  "pm.test('201 sets Location header to /ingredients/:id', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.match(/^\\/ingredients\\/\\d+$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/ingredients",
+              "host": ["{{baseUrl}}"],
+              "path": ["ingredients"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipeId\": {{recipeId}},\n  \"name\": \"Farinha de trigo\",\n  \"quantity\": \"2 xícaras\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "I02 — GET /recipes/:id/ingredients (leitura aninhada prova o vínculo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('list contains the created ingredient', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const list = pm.response.json();",
+                  "  pm.expect(list).to.be.an('array');",
+                  "  pm.expect(list.length).to.be.greaterThan(0);",
+                  "  pm.expect(list.some((i) => i.name === 'Farinha de trigo' && i.quantity === '2 xícaras')).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/ingredients",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}", "ingredients"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S01 — POST /steps (passo avulso)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 with the created step', () => {",
+                  "  pm.expect(pm.response.code).to.eql(201);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(Number(body.id)).to.be.greaterThan(0);",
+                  "  pm.expect(body.stepNumber).to.eql(1);",
+                  "  pm.expect(body.description).to.eql('Misture a farinha com os ovos e o suco de laranja.');",
+                  "});",
+                  "pm.test('201 sets Location header to /steps/:id', () => {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.match(/^\\/steps\\/\\d+$/);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/steps",
+              "host": ["{{baseUrl}}"],
+              "path": ["steps"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipeId\": {{recipeId}},\n  \"stepNumber\": 1,\n  \"description\": \"Misture a farinha com os ovos e o suco de laranja.\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "S02 — GET /recipes/:id/steps (leitura aninhada prova o vínculo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('list contains the created step', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const list = pm.response.json();",
+                  "  pm.expect(list).to.be.an('array');",
+                  "  pm.expect(list.some((s) => s.stepNumber === 1 && String(s.description).includes('farinha'))).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}/steps",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}", "steps"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Receitas — remoção pelo dono",
+      "item": [
+        {
+          "name": "F07 — DELETE /recipes/:id pelo dono",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 204 No Content', () => {",
+                  "  pm.expect(pm.response.code).to.eql(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "F08 — GET /recipes/:id pós-delete (erro 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('the deleted recipe is really gone', () => {",
+                  "  pm.expect(pm.response.code).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["recipes", "{{recipeId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Amizades",
+      "item": [
+        {
+          "name": "A01 — POST /users/me/friends (adiciona o usuário B)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 with the friend profile', () => {",
+                  "  pm.expect(pm.response.code).to.eql(201);",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(Number(body.id)).to.eql(Number(pm.collectionVariables.get('userIdB')));",
+                  "  pm.expect(body.name).to.eql(pm.collectionVariables.get('nameB'));",
+                  "  pm.expect(body).to.have.property('avatarUrl');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me/friends",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "friends"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"friendId\": {{userIdB}}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A02 — POST /users/me/friends com o próprio id (erro 400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('rejects a self-friendship with 400', () => {",
+                  "  pm.expect(pm.response.code).to.eql(400);",
+                  "  pm.expect(pm.response.json().statusCode).to.eql(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me/friends",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "friends"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"friendId\": {{userId}}\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A03 — GET /users/me/friends (a amizade e nada além dela)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('lists exactly the one friendship created', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  const list = pm.response.json();",
+                  "  pm.expect(list).to.be.an('array');",
+                  "  pm.expect(list.length).to.eql(1);",
+                  "  pm.expect(Number(list[0].id)).to.eql(Number(pm.collectionVariables.get('userIdB')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/users/me/friends",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "friends"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A04 — DELETE /users/me/friends/:friendId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 204 No Content', () => {",
+                  "  pm.expect(pm.response.code).to.eql(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/users/me/friends/{{userIdB}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "friends", "{{userIdB}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A05 — GET /users/me/friends após a remoção (lista vazia)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('the friendship no longer appears', () => {",
+                  "  pm.expect(pm.response.code).to.eql(200);",
+                  "  pm.expect(pm.response.json()).to.be.an('array').with.lengthOf(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/users/me/friends",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me", "friends"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cleanup",
+      "item": [
+        {
+          "name": "Z01 — DELETE /users/me (usuário A)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 204 No Content', () => {",
+                  "  pm.expect(pm.response.code).to.eql(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Z02 — GET /auth/me após deletar a conta (erro 404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('the token no longer resolves to a user', () => {",
+                  "  pm.expect(pm.response.code).to.eql(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Z03 — DELETE /users/me (usuário B)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 204 No Content', () => {",
+                  "  pm.expect(pm.response.code).to.eql(204);",
+                  "  pm.expect(pm.response.text()).to.eql('');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
