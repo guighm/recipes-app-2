@@ -51,7 +51,7 @@ Filtros úteis: `pnpm test:e2e tests/auth.spec.ts` (um arquivo), `--project=chro
 
 ### CI
 
-`.github/workflows/playwright.yml` roda a suíte a cada push/PR em `trunk`: sobe um serviço Postgres, inicia o backend com migrations, instala os browsers e publica o relatório HTML como artefato do job.
+`.github/workflows/ci.yml` (raiz do monorepo) roda a suíte a cada push/PR (badge de status no README da raiz): sobe um serviço Postgres, inicia o backend com migrations, instala os browsers e publica o relatório HTML como artefato do job `ui-tests` — junto do job `api-tests`, que roda a suíte de API (Newman).
 
 ## Rastreabilidade (Entrega Única)
 
