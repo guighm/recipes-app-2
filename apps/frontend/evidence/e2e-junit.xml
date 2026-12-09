@@ -1,0 +1,58 @@
+<testsuites id="" name="" tests="24" failures="0" skipped="0" errors="0" time="23.267218">
+<testsuite name="auth.spec.ts" timestamp="2026-12-09T06:28:21.795Z" hostname="chromium" tests="7" failures="0" skipped="0" time="14.059" errors="0">
+<testcase name="Fluxo 1 — Cadastro, login e logout › cadastra uma conta nova e cai na tela de login" classname="auth.spec.ts" time="2.416">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta" classname="auth.spec.ts" time="2.48">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › redireciona rota protegida para o login quando deslogado" classname="auth.spec.ts" time="1.473">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › recusa senha incorreta com mensagem clara" classname="auth.spec.ts" time="2.458">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › valida o login: sem envio vazio e erros por campo ao tocar" classname="auth.spec.ts" time="1.612">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › bloqueia cadastro com senha abaixo da política" classname="auth.spec.ts" time="1.616">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › recusa cadastro de e-mail já registrado" classname="auth.spec.ts" time="2.004">
+</testcase>
+</testsuite>
+<testsuite name="recipes.spec.ts" timestamp="2026-12-09T06:28:21.795Z" hostname="chromium" tests="5" failures="0" skipped="0" time="21.549" errors="0">
+<testcase name="Fluxo 2 — Criar receita › publica uma receita nova e a vê no caderno" classname="recipes.spec.ts" time="3.435">
+</testcase>
+<testcase name="Fluxo 2 — Criar receita › impede publicar receita com campos obrigatórios vazios" classname="recipes.spec.ts" time="2.768">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › adiciona ingrediente e passo à receita criada" classname="recipes.spec.ts" time="3.594">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › exclui uma receita com confirmação explícita" classname="recipes.spec.ts" time="10.718">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › página de detalhe pede login para visitantes" classname="recipes.spec.ts" time="1.034">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-12-09T06:28:21.795Z" hostname="firefox" tests="7" failures="0" skipped="0" time="20.341" errors="0">
+<testcase name="Fluxo 1 — Cadastro, login e logout › cadastra uma conta nova e cai na tela de login" classname="auth.spec.ts" time="3.341">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta" classname="auth.spec.ts" time="3.471">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › redireciona rota protegida para o login quando deslogado" classname="auth.spec.ts" time="2.662">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › recusa senha incorreta com mensagem clara" classname="auth.spec.ts" time="3.186">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › valida o login: sem envio vazio e erros por campo ao tocar" classname="auth.spec.ts" time="3.215">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › bloqueia cadastro com senha abaixo da política" classname="auth.spec.ts" time="1.89">
+</testcase>
+<testcase name="Fluxo 1 — Cadastro, login e logout › recusa cadastro de e-mail já registrado" classname="auth.spec.ts" time="2.576">
+</testcase>
+</testsuite>
+<testsuite name="recipes.spec.ts" timestamp="2026-12-09T06:28:21.795Z" hostname="firefox" tests="5" failures="0" skipped="0" time="26.422" errors="0">
+<testcase name="Fluxo 2 — Criar receita › publica uma receita nova e a vê no caderno" classname="recipes.spec.ts" time="4.564">
+</testcase>
+<testcase name="Fluxo 2 — Criar receita › impede publicar receita com campos obrigatórios vazios" classname="recipes.spec.ts" time="4.172">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › adiciona ingrediente e passo à receita criada" classname="recipes.spec.ts" time="4.382">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › exclui uma receita com confirmação explícita" classname="recipes.spec.ts" time="11.467">
+</testcase>
+<testcase name="Fluxo 3 — Detalhe, ingredientes, passos e exclusão › página de detalhe pede login para visitantes" classname="recipes.spec.ts" time="1.837">
+</testcase>
+</testsuite>
+</testsuites>
