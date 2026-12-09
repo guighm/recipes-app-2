@@ -1,5 +1,7 @@
 # 🍴 Recipes App
 
+[![CI](https://github.com/guighm/recipes-app-2/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/guighm/recipes-app-2/actions/workflows/ci.yml)
+
 Monorepo de um app de gerenciamento de receitas: SPA em **React** no frontend e API REST em **NestJS** no backend.
 
 > Reescrita completa de um projeto original em Java/Angular (removido do repositório).
@@ -115,7 +117,7 @@ Versionadas no repositório, com a última execução local (09/12/2026, ambas v
 - [`apps/frontend/evidence/`](./apps/frontend/evidence) — JUnit XML + log da suíte de UI: **24 testes, 0 falhas** (12 testes × chromium/firefox).
 - [`apps/backend/postman/evidence/`](./apps/backend/postman/evidence) — JUnit XML + log do Postman CLI: **33/33 requisições, 42/42 asserções, 0 falhas**.
 
-A suíte de UI também roda a cada push/PR no GitHub Actions (`.github/workflows/playwright.yml`), que publica o relatório HTML como artefato do job.
+As **duas suítes** também rodam no CI a cada push/PR — GitHub Actions (`.github/workflows/ci.yml`), com badge de status no topo deste README: o job `ui-tests` (Playwright) publica o relatório HTML como artefato e o job `api-tests` (Newman) publica o JUnit XML.
 
 ## 📁 Estrutura do projeto
 

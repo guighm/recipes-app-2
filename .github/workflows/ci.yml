@@ -1,0 +1,173 @@
+name: CI
+
+# Pipeline da Entrega Única: as DUAS suítes funcionais (UI e API) a cada push/PR.
+#
+#   ui-tests → Playwright (suíte de UI, apps/frontend/tests/)
+#   api-tests → Newman   (suíte de API, apps/backend/postman/)
+#
+# Job de UI também publica o relatório HTML; job de API publica o JUnit XML.
+
+on:
+  push:
+  pull_request:
+    branches: [trunk]
+  workflow_dispatch:
+
+# Um run por branch: push novo cancela o run anterior em andamento (o resultado
+# do commit mais novo é o que importa).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-tests:
+    # Suíte de API: Newman contra o backend NestJS (job mais rápido: só Node).
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/backend
+
+    # O backend e2e da suíte precisa de Postgres — service container na 5432
+    # com as credenciais do .env.example do backend (root/123/recipes_app).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: '123'
+          POSTGRES_DB: recipes_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U root"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+
+      # O backend roda as migrations e o seed do admin no boot; o .env.example
+      # do backend já casa com o service container acima (root/123/recipes_app).
+      - name: Start backend
+        env:
+          DATABASE_URL: postgres://root:123@localhost:5432/recipes_app
+          DB_USERNAME: root
+          DB_PASSWORD: '123'
+          PORT: '3000'
+          ALLOWED_ORIGIN: http://localhost:5173
+          JWT_SECRET: ci-only-secret
+          JWT_EXPIRATION_MS: '72000000'
+          JWT_ISSUER: recipes-app-api
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm start:dev &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/docs && break
+            sleep 2
+          done
+          curl -sf http://localhost:3000/docs > /dev/null || {
+            echo "::error::Backend não subiu em tempo hábil"; exit 1; }
+
+      # A collection é idempotente (usuários derivados do timestamp) — não
+      # depende de seed além do admin nem de dados pré-existentes.
+      - name: Run Newman (suíte de API)
+        working-directory: apps/backend/postman
+        run: |
+          pnpm dlx newman run recipes-app.postman_collection.json \
+            --environment recipes-app.postman_environment.json \
+            --reporters cli,junit \
+            --reporter-junit-export evidence/junit.xml
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: newman-junit
+          path: apps/backend/postman/evidence/junit.xml
+          retention-days: 30
+
+  ui-tests:
+    # Suíte de UI: Playwright contra o frontend dev server (webServer do
+    # playwright.config.ts) e o backend de pé (globalSetup valida e falha cedo).
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
+
+    # O backend e2e da suíte precisa de Postgres — service container na 5432
+    # com as credenciais do .env.example do backend (root/123/recipes_app).
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: '123'
+          POSTGRES_DB: recipes_app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U root"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+
+      # Deps de backend + frontend (cada app é um projeto pnpm independente).
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir ../backend install --frozen-lockfile
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps
+
+      # O backend roda as migrations e o seed do admin no boot; o .env.example
+      # do backend já casa com o service container acima (root/123/recipes_app).
+      - name: Start backend
+        working-directory: apps/backend
+        env:
+          DATABASE_URL: postgres://root:123@localhost:5432/recipes_app
+          DB_USERNAME: root
+          DB_PASSWORD: '123'
+          PORT: '3000'
+          ALLOWED_ORIGIN: http://localhost:5173
+          JWT_SECRET: ci-only-secret
+          JWT_EXPIRATION_MS: '72000000'
+          JWT_ISSUER: recipes-app-api
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm start:dev &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/docs && break
+            sleep 2
+          done
+          curl -sf http://localhost:3000/docs > /dev/null || {
+            echo "::error::Backend não subiu em tempo hábil"; exit 1; }
+
+      - name: Run Playwright tests
+        run: pnpm test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: apps/frontend/playwright-report/
+          retention-days: 30
