@@ -11,7 +11,7 @@ import type { RecipeDTO } from '../types/recipe';
 import type { CreateIngredientDTO, IngredientDTO } from '../types/ingredient';
 import type { CreateStepDTO, StepDTO } from '../types/step';
 import { useToast } from '@/core/components/ui/useToast';
-import { apiFetch, errorMessage } from '@/core/config/api';
+import { ApiError, apiFetch, errorMessage } from '@/core/config/api';
 import { Button, ButtonLink } from '@/core/components/ui/Button';
 import ErrorMessage from '@/core/components/ErrorMessage';
 import { Dialog } from '@/core/components/ui/Dialog';
@@ -134,6 +134,15 @@ export default function RecipeDetailPage() {
           Sign in to view the recipe.{' '}
           <Link to="/login" className="font-semibold text-lapis">Sign in</Link>
         </p>
+      </div>
+    );
+  }
+
+  if (recipeQuery.error instanceof ApiError && recipeQuery.error.status === 404) {
+    return (
+      <div className="page mt-12 flex flex-col items-start gap-[1.2rem]">
+        <h2 className="text-[1.6rem]">Recipe not found!</h2>
+        <ButtonLink to="/" variant="quiet">Back to recipes</ButtonLink>
       </div>
     );
   }

@@ -1,6 +1,18 @@
 import { deleteAccount, newUser, type TestUser } from './support/api';
-import { loginViaUi, signInForm, signUpForm } from './support/ui';
 import { expect, test } from './support/fixtures';
+import { loginViaUi, signInForm, signUpForm } from './support/ui';
+import type { Page } from '@playwright/test';
+
+async function expectInvalidLoginEmail(page: Page, email: string): Promise<void> {
+  await page.goto('/login');
+  const form = signInForm(page);
+  await form.getByLabel('E-mail').fill(email);
+  await form.getByLabel('Password').fill('not-empty');
+
+  await expect(form.getByText('Enter a valid e-mail.')).toBeVisible();
+  await expect(form.getByRole('button', { name: 'Sign in' })).toBeDisabled();
+  await expect(page).toHaveURL('/login');
+}
 
 test.describe('Fluxo 1 — Cadastro, login e logout', () => {
   test('cadastra uma conta nova e cai na tela de login', async ({ page, request }) => {
@@ -62,6 +74,88 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     // Continua na tela de login — nada de navegação com credencial inválida.
     await expect(page).toHaveURL('/login');
   });
+
+  test('bloqueia login com senha vazia', async ({ page }) => {
+    await page.goto('/login');
+    const form = signInForm(page);
+    const submit = form.getByRole('button', { name: 'Sign in' });
+
+    await form.getByLabel('E-mail').fill('valid@example.com');
+    await form.getByLabel('Password').click();
+    await form.getByLabel('E-mail').click();
+
+    await expect(form.getByText('This field is required.')).toBeVisible();
+    await expect(submit).toBeDisabled();
+    await expect(page).toHaveURL('/login');
+  });
+
+  test('bloqueia e-mail vazio independentemente dos caracteres da senha', async ({
+    page,
+  }) => {
+    await page.goto('/login');
+    const form = signInForm(page);
+    const email = form.getByLabel('E-mail');
+    const password = form.getByLabel('Password');
+    const submit = form.getByRole('button', { name: 'Sign in' });
+    const specialPasswords = [
+      'oi 123',
+      'çá',
+      ',;:!#$%*()[]/',
+      String.raw`\"'`,
+      '_.',
+    ];
+
+    await email.click();
+    for (const value of specialPasswords) {
+      await password.fill(value);
+      await expect(form.getByText('This field is required.')).toBeVisible();
+      await expect(submit).toBeDisabled();
+    }
+  });
+
+  const invalidEmailInputs = [
+    ['espaços no e-mail', 'first last@example.com'],
+    ['acentos no e-mail', 'usuário@example.com'],
+    ['cedilha no e-mail', 'ç@example.com'],
+    ['exclamação no e-mail', 'user!@example.com'],
+    ['cerquilha no e-mail', 'user#@example.com'],
+    ['quebra de linha no e-mail', 'user\n@example.com'],
+  ] as const;
+
+  for (const [caseName, emailValue] of invalidEmailInputs) {
+    test(`rejeita ${caseName} com senha só de espaços`, async ({ page }) => {
+      await page.goto('/login');
+      const form = signInForm(page);
+      const email = form.getByLabel('E-mail');
+      const password = form.getByLabel('Password');
+      const submit = form.getByRole('button', { name: 'Sign in' });
+
+      await email.fill(emailValue);
+      await password.fill('   ');
+      await email.click();
+
+      await expect(form.getByText('Enter a valid e-mail.')).toBeVisible();
+      await expect(form.getByText('This field is required.')).toBeVisible();
+      await expect(submit).toBeDisabled();
+    });
+  }
+
+  const invalidEmails = [
+    ['rejeita e-mail iniciado com maiúscula', 'Ritinha@gmail.com'],
+    ['rejeita hífens consecutivos', 'ritinha--@gmail.com'],
+    ['rejeita pontos consecutivos', 'ritinha..@gmail.com'],
+    ['rejeita e-mail sem arroba', 'ritinhagmail.com'],
+    ['rejeita e-mail com múltiplos arrobas', 'ritinha@@gmail.com'],
+    ['rejeita e-mail sem domínio', 'ritinha@'],
+    ['rejeita e-mail iniciado com ponto', '.ritinha@gmail.com'],
+    ['rejeita e-mail terminado com ponto', 'ritinha@gmail.com.'],
+  ] as const;
+
+  for (const [caseName, email] of invalidEmails) {
+    test(caseName, async ({ page }) => {
+      await expectInvalidLoginEmail(page, email);
+    });
+  }
 
   test('valida o login: sem envio vazio e erros por campo ao tocar', async ({ page }) => {
     await page.goto('/login');

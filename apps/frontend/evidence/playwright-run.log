@@ -10,7 +10,7 @@ Running 24 tests using 6 workers
   ✓   2 [chromium] › tests/auth.spec.ts:31:3 › Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta (2.5s)
   ✓   7 [chromium] › tests/auth.spec.ts:99:3 › Fluxo 1 — Cadastro, login e logout › recusa cadastro de e-mail já registrado (2.0s)
   ✓  12 [chromium] › tests/recipes.spec.ts:121:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › página de detalhe pede login para visitantes (1.0s)
-  ✓   9 [chromium] › tests/recipes.spec.ts:34:3 › Fluxo 2 — Criar receita › impede publicar receita com campos obrigatórios vazios (2.8s)
+  ✓   9 [chromium] › tests/recipes.spec.ts:34:3 › Fluxo 2 — Criar receita › impede publicar receita com c'ampos obrigatórios vazios (2.8s)
   ✓   8 [chromium] › tests/recipes.spec.ts:6:3 › Fluxo 2 — Criar receita › publica uma receita nova e a vê no caderno (3.4s)
   ✓  10 [chromium] › tests/recipes.spec.ts:53:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › adiciona ingrediente e passo à receita criada (3.6s)
   ✓  14 [firefox] › tests/auth.spec.ts:31:3 › Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta (3.5s)

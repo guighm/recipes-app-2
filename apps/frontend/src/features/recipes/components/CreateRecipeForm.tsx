@@ -22,10 +22,14 @@ const IMAGE_URL_MAX_LENGTH = 255;
 const createRecipeSchema = z.object({
   title: z.string().min(1, 'This field is required.').max(TITLE_MAX_LENGTH),
   description: z.string().min(1, 'This field is required.').max(DESCRIPTION_MAX_LENGTH),
-  preparationTime: z.number({ message: 'This field is required.' }).int('This field is required.').min(1, 'This field is required.'),
+  preparationTime: z.number({ message: 'This field is required.' }).int('This field is required.').min(1, 'Must be at least 1 minute.'),
   servings: z.number({ message: 'This field is required.' }).int('This field is required.').min(1, 'This field is required.'),
   difficulty: z.string().min(1, 'This field is required.').max(DIFFICULTY_MAX_LENGTH),
-  imageUrl: z.string().min(1, 'This field is required.').max(IMAGE_URL_MAX_LENGTH),
+  imageUrl: z
+    .string()
+    .min(1, 'This field is required.')
+    .url('Enter a valid image URL.')
+    .max(IMAGE_URL_MAX_LENGTH),
 });
 
 export default function CreateRecipeForm() {
