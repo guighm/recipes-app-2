@@ -109,6 +109,20 @@ Os testes e2e apontam para a porta 5433 (`postgres-test`) e fazem `TRUNCATE` a c
 
 > O `package.json` ainda tem scripts do scaffold sem uso real (`start`, `start:debug`, `deploy`, `test:watch`, `test:cov`, `test:debug`). O `start:prod` roda `node dist/main` sem `.js` — falha em ESM; em produção use `node dist/main.js` (como faz o CMD do Docker).
 
+## Testes de API (Postman/Newman)
+
+Cobertura funcional da API exigida pela Entrega Única: uma collection Postman v2.1 com asserções embutidas (status, corpo, header `Location`) cobrindo **16 endpoints em 33 requisições**, incluindo **7 cenários de erro** (400, 401, 403, 404 e 409). A suíte é idempotente (cria dois usuários temporários e os remove no fim) — rode sempre a collection inteira, não requisições isoladas.
+
+Pré-requisito: backend de pé em `http://localhost:3000` — pela stack Docker da raiz ou `pnpm start:dev`. Detalhes de execução (Postman desktop, Postman CLI, Newman), rastreabilidade teste → requisito e evidências versionadas: [`postman/README.md`](./postman/README.md).
+
+```bash
+cd postman
+pnpm dlx newman run recipes-app.postman_collection.json \
+  --environment recipes-app.postman_environment.json \
+  --reporters cli,junit \
+  --reporter-junit-export evidence/junit.xml
+```
+
 ## Docker (imagem da API)
 
 ```bash

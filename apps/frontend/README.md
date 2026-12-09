@@ -47,7 +47,7 @@ Filtros úteis: `pnpm test:e2e tests/auth.spec.ts` (um arquivo), `--project=chro
 - **Isolamento**: cada teste cria (via API) um usuário com e-mail único e o **apaga no fim** — em sucesso ou falha — junto de receitas/ingredientes/passos em cascata. Os testes são independentes e rodam em paralelo.
 - **Mensagens amigáveis**: se o backend não estiver de pé, a suíte falha no `globalSetup` com as instruções para subir a stack.
 - **Seletor estável e sem esperas fixas**: forms são escopados pelo botão que só existe neles (os dois painéis de auth ficam montados), cards por título gerado, diálogos por `role` — e todas as asserções usam auto-waiting do Playwright.
-- **Evidência**: ao final há relatório HTML (`playwright-report/`) e JUnit XML (`test-results/e2e-junit.xml`); em falhas, trace e screenshot são capturados automaticamente.
+- **Evidência**: a cada execução são gerados relatório HTML (`playwright-report/`) e JUnit XML (`test-results/e2e-junit.xml`); em falhas, trace e screenshot são capturados automaticamente. Cópias versionadas da última execução — JUnit XML (**24 testes, 0 falhas** em chromium + firefox) e log completo — ficam em [`evidence/`](./evidence), conforme exigido pela Entrega Única.
 
 ### CI
 
