@@ -1,0 +1,30 @@
+$ playwright test
+
+Running 24 tests using 6 workers
+
+  ✓   4 [chromium] › tests/auth.spec.ts:48:3 › Fluxo 1 — Cadastro, login e logout › redireciona rota protegida para o login quando deslogado (1.5s)
+  ✓   1 [chromium] › tests/auth.spec.ts:66:3 › Fluxo 1 — Cadastro, login e logout › valida o login: sem envio vazio e erros por campo ao tocar (1.6s)
+  ✓   5 [chromium] › tests/auth.spec.ts:84:3 › Fluxo 1 — Cadastro, login e logout › bloqueia cadastro com senha abaixo da política (1.6s)
+  ✓   6 [chromium] › tests/auth.spec.ts:6:3 › Fluxo 1 — Cadastro, login e logout › cadastra uma conta nova e cai na tela de login (2.4s)
+  ✓   3 [chromium] › tests/auth.spec.ts:54:3 › Fluxo 1 — Cadastro, login e logout › recusa senha incorreta com mensagem clara (2.5s)
+  ✓   2 [chromium] › tests/auth.spec.ts:31:3 › Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta (2.5s)
+  ✓   7 [chromium] › tests/auth.spec.ts:99:3 › Fluxo 1 — Cadastro, login e logout › recusa cadastro de e-mail já registrado (2.0s)
+  ✓  12 [chromium] › tests/recipes.spec.ts:121:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › página de detalhe pede login para visitantes (1.0s)
+  ✓   9 [chromium] › tests/recipes.spec.ts:34:3 › Fluxo 2 — Criar receita › impede publicar receita com campos obrigatórios vazios (2.8s)
+  ✓   8 [chromium] › tests/recipes.spec.ts:6:3 › Fluxo 2 — Criar receita › publica uma receita nova e a vê no caderno (3.4s)
+  ✓  10 [chromium] › tests/recipes.spec.ts:53:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › adiciona ingrediente e passo à receita criada (3.6s)
+  ✓  14 [firefox] › tests/auth.spec.ts:31:3 › Fluxo 1 — Cadastro, login e logout › entra com credenciais válidas e desloga pelo menu da conta (3.5s)
+  ✓  13 [firefox] › tests/auth.spec.ts:6:3 › Fluxo 1 — Cadastro, login e logout › cadastra uma conta nova e cai na tela de login (3.3s)
+  ✓  15 [firefox] › tests/auth.spec.ts:48:3 › Fluxo 1 — Cadastro, login e logout › redireciona rota protegida para o login quando deslogado (2.7s)
+  ✓  16 [firefox] › tests/auth.spec.ts:54:3 › Fluxo 1 — Cadastro, login e logout › recusa senha incorreta com mensagem clara (3.2s)
+  ✓  17 [firefox] › tests/auth.spec.ts:66:3 › Fluxo 1 — Cadastro, login e logout › valida o login: sem envio vazio e erros por campo ao tocar (3.2s)
+  ✓  18 [firefox] › tests/auth.spec.ts:84:3 › Fluxo 1 — Cadastro, login e logout › bloqueia cadastro com senha abaixo da política (1.9s)
+  ✓  19 [firefox] › tests/auth.spec.ts:99:3 › Fluxo 1 — Cadastro, login e logout › recusa cadastro de e-mail já registrado (2.6s)
+  ✓  11 [chromium] › tests/recipes.spec.ts:90:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › exclui uma receita com confirmação explícita (10.7s)
+  ✓  21 [firefox] › tests/recipes.spec.ts:34:3 › Fluxo 2 — Criar receita › impede publicar receita com campos obrigatórios vazios (4.2s)
+  ✓  24 [firefox] › tests/recipes.spec.ts:121:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › página de detalhe pede login para visitantes (1.8s)
+  ✓  20 [firefox] › tests/recipes.spec.ts:6:3 › Fluxo 2 — Criar receita › publica uma receita nova e a vê no caderno (4.6s)
+  ✓  22 [firefox] › tests/recipes.spec.ts:53:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › adiciona ingrediente e passo à receita criada (4.4s)
+  ✓  23 [firefox] › tests/recipes.spec.ts:90:3 › Fluxo 3 — Detalhe, ingredientes, passos e exclusão › exclui uma receita com confirmação explícita (11.5s)
+
+  24 passed (23.3s)
