@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { useAuthStore } from '../stores/auth';
 import type { LoginDTO } from '../types/user';
 import { ApiError } from '@/core/config/api';
-import { EMAIL_MAX_LENGTH } from '@/core/validation/email';
+import { EMAIL_MAX_LENGTH, EMAIL_PATTERN } from '@/core/validation/email';
 import { PASSWORD_MAX_LENGTH } from '@/core/validation/password';
 import Asterisk from '@/core/components/Asterisk';
 import { TextField } from '@/core/components/ui/Field';
@@ -14,8 +14,15 @@ import { Button } from '@/core/components/ui/Button';
 import ErrorMessage from '@/core/components/ErrorMessage';
 
 const loginSchema = z.object({
-  email: z.string().min(1, 'This field is required.').email('Enter a valid e-mail.'),
-  password: z.string().min(1, 'This field is required.'),
+  email: z
+    .string()
+    .min(1, 'This field is required.')
+    .max(EMAIL_MAX_LENGTH)
+    .regex(EMAIL_PATTERN, 'Enter a valid e-mail.'),
+  password: z
+    .string()
+    .min(1, 'This field is required.')
+    .refine((value) => value.trim().length > 0, 'This field is required.'),
 });
 
 export default function LoginForm() {
