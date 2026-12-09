@@ -113,10 +113,10 @@ funcionalidades documentadas no README e no Swagger (`/docs`):
 O relatório executável fica em `evidence/`, versionado no repositório:
 
 - `evidence/junit.xml` — JUnit XML da run via Newman (**33 requisições, 0
-  falhas e 0 erros**), executada em 2026-12-06 contra o backend Docker local
-  (`http://localhost:3000`).
+  falhas e 0 erros**, 42 asserções), executada em 2026-12-09 contra o backend
+  Docker local (`http://localhost:3000`).
 - `evidence/postman-cli-run.log` — saída completa do Postman CLI na mesma
-  collection (33/33 requisições, 42/42 asserções).
+  collection (33/33 requisições, 42/42 asserções), em 2026-12-09.
 
 No Postman desktop, o Runner mostra o resultado por requisição e também
 exporta o relatório de execução.

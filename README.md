@@ -82,6 +82,41 @@ pnpm dev                              # http://localhost:5173
 
 Comandos úteis por app (rodar dentro de `apps/<app>/`): `pnpm lint`, `pnpm build`; no backend também `pnpm format`, `pnpm test` (unitários) e `pnpm test:e2e` — este exige o Postgres efêmero da porta 5433, que sobe com `docker compose --profile test up -d --wait postgres-test` (nunca rode e2e contra o Postgres de dev da 5432; os testes fazem `TRUNCATE`). Para migrations e Drizzle Studio via `pnpm db:*`, exporte `DATABASE_URL` antes (ver [AGENTS.md do backend](./apps/backend/AGENTS.md)).
 
+## 🧪 Testes funcionais automatizados (Entrega Única)
+
+Duas suítes cobrem o sistema — interface (UI) e API — sobre a stack descrita em "Como rodar" (o backend precisa estar de pé; a suíte de UI sobe o frontend sozinha):
+
+| Suíte | Ferramenta | Onde fica | Cobre |
+|---|---|---|---|
+| **Interface (UI)** | Playwright | `apps/frontend/tests/` | **3 fluxos críticos** — cadastro/login/logout, criação de receita e detalhe/exclusão (com ingredientes, passos) — em 12 testes com cenários negativos, chromium + firefox |
+| **API** | Postman + Newman | `apps/backend/postman/` | **16 endpoints** em 33 requisições, com verificação de status, corpo e headers, incluindo 7 cenários de erro (400, 401, 403, 404, 409) |
+
+```bash
+# 0. Stack de pé (uma vez): na raiz do monorepo
+docker compose up -d --wait
+
+# 1. Suíte de UI — em apps/frontend/ (instalação uma-vez:
+#    pnpm install && pnpm exec playwright install --with-deps)
+cd apps/frontend && pnpm test:e2e            # o Playwright sobe o frontend sozinho
+
+# 2. Suíte de API — em apps/backend/postman/
+cd ../backend/postman
+pnpm dlx newman run recipes-app.postman_collection.json \
+  --environment recipes-app.postman_environment.json \
+  --reporters cli,junit --reporter-junit-export evidence/junit.xml
+```
+
+Detalhes completos de cada suíte (pré-requisitos, variáveis, relatório HTML, cenários e rastreabilidade): [README do frontend](./apps/frontend/README.md) e [README da suíte de API](./apps/backend/postman/README.md).
+
+### Evidência de execução
+
+Versionadas no repositório, com a última execução local (09/12/2026, ambas verdes):
+
+- [`apps/frontend/evidence/`](./apps/frontend/evidence) — JUnit XML + log da suíte de UI: **24 testes, 0 falhas** (12 testes × chromium/firefox).
+- [`apps/backend/postman/evidence/`](./apps/backend/postman/evidence) — JUnit XML + log do Postman CLI: **33/33 requisições, 42/42 asserções, 0 falhas**.
+
+A suíte de UI também roda a cada push/PR no GitHub Actions (`.github/workflows/playwright.yml`), que publica o relatório HTML como artefato do job.
+
 ## 📁 Estrutura do projeto
 
 ```
