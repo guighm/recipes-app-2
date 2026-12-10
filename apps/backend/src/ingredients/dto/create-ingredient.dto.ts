@@ -5,7 +5,10 @@ const NAME_MAX_LENGTH = 255;
 const QUANTITY_MAX_LENGTH = 255;
 
 export class CreateIngredientDto {
-  @ApiProperty({ example: 1, description: 'Id of the recipe this ingredient belongs to' })
+  @ApiProperty({
+    example: 1,
+    description: 'Id of the recipe this ingredient belongs to',
+  })
   @IsInt()
   recipeId!: number;
 

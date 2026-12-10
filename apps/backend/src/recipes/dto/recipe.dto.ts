@@ -4,13 +4,18 @@ export class RecipeDto {
   @ApiProperty({ example: 1 })
   id!: number;
 
-  @ApiProperty({ example: 1, description: 'Id of the user who created the recipe' })
+  @ApiProperty({
+    example: 1,
+    description: 'Id of the user who created the recipe',
+  })
   userId!: number;
 
   @ApiProperty({ example: 'Spaghetti Carbonara' })
   title!: string;
 
-  @ApiProperty({ example: 'A classic Italian pasta dish with eggs, cheese, and pancetta.' })
+  @ApiProperty({
+    example: 'A classic Italian pasta dish with eggs, cheese, and pancetta.',
+  })
   description!: string;
 
   @ApiProperty({ example: 30, description: 'Preparation time in minutes' })

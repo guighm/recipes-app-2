@@ -29,7 +29,11 @@ export class FriendsController {
 
   @Get()
   @ApiOperation({ summary: "List the current user's friends" })
-  @ApiResponse({ status: 200, description: 'List of friends', type: [FriendDto] })
+  @ApiResponse({
+    status: 200,
+    description: 'List of friends',
+    type: [FriendDto],
+  })
   @ApiResponse({
     status: 401,
     description: 'Missing or invalid access token',

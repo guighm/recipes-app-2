@@ -13,7 +13,9 @@ import { AuthService } from './auth.service.js';
         secret: config.get<string>('JWT_SECRET') ?? 'your-secure-secret',
         signOptions: {
           issuer: config.get<string>('JWT_ISSUER') ?? 'recipes-app-api',
-          expiresIn: Number(config.get<string>('JWT_EXPIRATION_MS') ?? 72000000),
+          expiresIn: Number(
+            config.get<string>('JWT_EXPIRATION_MS') ?? 72000000,
+          ),
         },
       }),
     }),

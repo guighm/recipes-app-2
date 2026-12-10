@@ -33,7 +33,11 @@ export class RecipesController {
 
   @Get()
   @ApiOperation({ summary: 'List the recipes owned by the current user' })
-  @ApiResponse({ status: 200, description: 'List of recipes', type: [RecipeDto] })
+  @ApiResponse({
+    status: 200,
+    description: 'List of recipes',
+    type: [RecipeDto],
+  })
   @ApiResponse({
     status: 401,
     description: 'Missing or invalid access token',
@@ -111,7 +115,11 @@ export class RecipesController {
 
   @Get(':id/ingredients')
   @ApiOperation({ summary: 'List the ingredients of a recipe' })
-  @ApiResponse({ status: 200, description: 'List of ingredients', type: [IngredientDto] })
+  @ApiResponse({
+    status: 200,
+    description: 'List of ingredients',
+    type: [IngredientDto],
+  })
   @ApiResponse({
     status: 401,
     description: 'Missing or invalid access token',

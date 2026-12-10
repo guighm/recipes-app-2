@@ -96,7 +96,9 @@ describe('RecipesService', () => {
     it('lists only the recipes owned by the current user', async () => {
       const whereMock = vi.fn().mockReturnThis();
       const orderByMock = vi.fn().mockResolvedValue([recipeRow]);
-      const fromMock = vi.fn().mockReturnValue({ where: whereMock, orderBy: orderByMock });
+      const fromMock = vi
+        .fn()
+        .mockReturnValue({ where: whereMock, orderBy: orderByMock });
       db.select.mockReturnValue({ from: fromMock });
 
       await expect(service.list(user)).resolves.toEqual([recipeRow]);

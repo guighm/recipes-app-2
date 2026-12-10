@@ -18,16 +18,24 @@ describe('Recipe DTO validation', () => {
       ['empty', ''],
       ['missing', undefined],
     ])('requires a title when it is %s', (_case, title) => {
-      const dto = Object.assign(new CreateRecipeDto(), { ...validRecipe, title });
+      const dto = Object.assign(new CreateRecipeDto(), {
+        ...validRecipe,
+        title,
+      });
       const errors = validateSync(dto);
 
       expect(errors.some((error) => error.property === 'title')).toBe(true);
     });
 
     it.each([0, -5, 12.5])('rejects preparation time %s', (preparationTime) => {
-      const dto = Object.assign(new CreateRecipeDto(), { ...validRecipe, preparationTime });
+      const dto = Object.assign(new CreateRecipeDto(), {
+        ...validRecipe,
+        preparationTime,
+      });
 
-      expect(validateSync(dto).some((error) => error.property === 'preparationTime')).toBe(true);
+      expect(
+        validateSync(dto).some((error) => error.property === 'preparationTime'),
+      ).toBe(true);
     });
 
     it('accepts a title with 255 characters', () => {
@@ -44,7 +52,9 @@ describe('Recipe DTO validation', () => {
         ...validRecipe,
         title: 'a'.repeat(256),
       });
-      const titleError = validateSync(dto).find((error) => error.property === 'title');
+      const titleError = validateSync(dto).find(
+        (error) => error.property === 'title',
+      );
 
       expect(titleError?.constraints).toHaveProperty('maxLength');
     });
@@ -90,7 +100,9 @@ describe('Recipe DTO validation', () => {
         [field]: '',
       });
 
-      expect(validateSync(dto).some((error) => error.property === field)).toBe(true);
+      expect(validateSync(dto).some((error) => error.property === field)).toBe(
+        true,
+      );
     });
   });
 
@@ -102,7 +114,9 @@ describe('Recipe DTO validation', () => {
         description: '',
       });
 
-      expect(validateSync(dto).some((error) => error.property === 'description')).toBe(true);
+      expect(
+        validateSync(dto).some((error) => error.property === 'description'),
+      ).toBe(true);
     });
 
     it.each([0, -1])('rejects step number %s', (stepNumber) => {
@@ -112,7 +126,9 @@ describe('Recipe DTO validation', () => {
         description: 'Mix everything.',
       });
 
-      expect(validateSync(dto).some((error) => error.property === 'stepNumber')).toBe(true);
+      expect(
+        validateSync(dto).some((error) => error.property === 'stepNumber'),
+      ).toBe(true);
     });
 
     it('accepts step number 1', () => {

@@ -43,7 +43,13 @@ describe('UsersService', () => {
     valuesMock = vi.fn().mockReturnValue({
       returning: () =>
         Promise.resolve([
-          { id: 1, name: 'Maria', email: 'maria@email.com', avatarUrl: 'maria', createdAt: new Date() },
+          {
+            id: 1,
+            name: 'Maria',
+            email: 'maria@email.com',
+            avatarUrl: 'maria',
+            createdAt: new Date(),
+          },
         ]),
     });
     db.insert.mockReturnValue({ values: valuesMock });

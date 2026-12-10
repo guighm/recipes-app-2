@@ -82,12 +82,18 @@ export class FriendsService {
       await tx
         .delete(friendships)
         .where(
-          and(eq(friendships.userId, userId), eq(friendships.friendId, friendId)),
+          and(
+            eq(friendships.userId, userId),
+            eq(friendships.friendId, friendId),
+          ),
         );
       await tx
         .delete(friendships)
         .where(
-          and(eq(friendships.userId, friendId), eq(friendships.friendId, userId)),
+          and(
+            eq(friendships.userId, friendId),
+            eq(friendships.friendId, userId),
+          ),
         );
     });
   }

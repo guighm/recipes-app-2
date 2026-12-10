@@ -4,11 +4,18 @@ import { IsInt, IsNotEmpty, IsString, MaxLength, Min } from 'class-validator';
 const DESCRIPTION_MAX_LENGTH = 2000;
 
 export class CreateStepDto {
-  @ApiProperty({ example: 1, description: 'Id of the recipe this step belongs to' })
+  @ApiProperty({
+    example: 1,
+    description: 'Id of the recipe this step belongs to',
+  })
   @IsInt()
   recipeId!: number;
 
-  @ApiProperty({ example: 1, minimum: 1, description: 'Order of the step within the recipe' })
+  @ApiProperty({
+    example: 1,
+    minimum: 1,
+    description: 'Order of the step within the recipe',
+  })
   @IsInt()
   @Min(1)
   stepNumber!: number;
