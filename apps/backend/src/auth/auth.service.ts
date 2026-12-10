@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { compare } from 'bcryptjs';
@@ -31,6 +36,7 @@ export class AuthService {
     const accessToken = await this.jwtService.signAsync({
       sub: user.email,
       id: user.id,
+      ver: user.tokenVersion,
     });
 
     return { id: user.id, accessToken };

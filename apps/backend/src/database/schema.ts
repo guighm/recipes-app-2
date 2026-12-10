@@ -12,6 +12,9 @@ export const users = pgTable('users', {
   name: varchar('name', { length: 255 }).notNull(),
   email: varchar('email', { length: 255 }).notNull().unique(),
   password: varchar('password', { length: 255 }).notNull(),
+  // Incrementado a cada troca de senha: o guard recusa tokens cuja versão
+  // embutida no JWT difere da vigente [CT-04-14].
+  tokenVersion: integer('token_version').notNull().default(0),
   avatarUrl: varchar('avatar_url', { length: 255 }).notNull(),
   createdAt: timestamp('created_at', { precision: 3 }).notNull(),
 });
