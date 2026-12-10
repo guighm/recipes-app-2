@@ -1,0 +1,1485 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="27" failures="6" errors="0" time="17.698728648">
+    <testsuite name="test/users-account.e2e-spec.ts" timestamp="2026-12-10T02:53:04.987Z" hostname="WIN-R1T4" tests="27" failures="6" errors="0" skipped="0" time="17.698728648">
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; updates profile names at the supported boundaries and rejects overlong names" time="0.62557847">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects a profile name consisting only of whitespace" time="0.466165546">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="expected 200 to be 400 // Object.is equality" type="AssertionError">
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ test/users-account.e2e-spec.ts:137:29
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; updates the profile email and allows login with the new address" time="0.567647609">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects an email that belongs to another account without changing the profile" time="0.693759767">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects an invalid profile email and leaves the existing email unchanged" time="0.48860002">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; accepts a profile update that resubmits the current email" time="0.449903182">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects a duplicate email variant as a conflict (uppercase)" time="0.612772181">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="expected 400 to be 409 // Object.is equality" type="AssertionError">
+AssertionError: expected 400 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 400
+
+ ❯ test/users-account.e2e-spec.ts:198:31
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects a duplicate email variant as a conflict (surrounding spaces)" time="0.593247979">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="expected 400 to be 409 // Object.is equality" type="AssertionError">
+AssertionError: expected 400 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 400
+
+ ❯ test/users-account.e2e-spec.ts:198:31
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; changes the password, records its history and accepts the new password" time="0.828536756">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects an incorrect current password and preserves the valid password" time="0.59906971">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects a new password that does not meet the password policy" time="0.505719482">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects changing the password to the current password" time="0.606364626">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects a password used earlier in the account history" time="1.443305277">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; enforces the minimum and maximum password lengths" time="1.179436569">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; invalidates an access token issued before a password change" time="0.719893513">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="expected 401 &quot;Unauthorized&quot;, got 200 &quot;OK&quot;" type="Error">
+Error: expected 401 &quot;Unauthorized&quot;, got 200 &quot;OK&quot;
+ ❯ test/users-account.e2e-spec.ts:295:8
+ ❯ Test._assertStatus node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:309:14
+ ❯ node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:365:13
+ ❯ Test._assertFunction node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:342:13
+ ❯ Test.assert node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:195:23
+ ❯ localAssert node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:138:14
+ ❯ Server.&lt;anonymous&gt; node_modules/.pnpm/supertest@7.2.2_supports-color@7.2.0/node_modules/supertest/lib/test.js:152:11
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; accepts avatar files smaller than 5 MB" time="0.502975396">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; accepts an avatar file exactly 5 MB" time="0.469322368">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="{&quot;message&quot;:&quot;File too large&quot;,&quot;error&quot;:&quot;Payload Too Large&quot;,&quot;statusCode&quot;:413}: expected 413 to be 201 // Object.is equality" type="AssertionError">
+AssertionError: {&quot;message&quot;:&quot;File too large&quot;,&quot;error&quot;:&quot;Payload Too Large&quot;,&quot;statusCode&quot;:413}: expected 413 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 413
+
+ ❯ uploadAvatar test/users-account.e2e-spec.ts:108:60
+ ❯ test/users-account.e2e-spec.ts:324:5
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects avatar files larger than 5 MB" time="0.518046526">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; accepts the supported avatar formats and rejects unsupported or empty files" time="0.642199658">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects an image MIME type that does not match the file contents" time="0.485556764">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; creates a bidirectional friendship" time="0.712568723">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects adding the same friend twice without creating duplicate links" time="0.701841253">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; rejects adding oneself as a friend" time="0.466628685">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; returns not found when adding a nonexistent friend" time="0.484917824">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; validates friend IDs and rejects IDs that do not identify an existing user" time="0.518045072">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; deletes the account and rejects subsequent requests with its old token" time="0.482950205">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+            <failure message="expected [ 404, 404 ] to deeply equal [ 401, 401 ]" type="AssertionError">
+AssertionError: expected [ 404, 404 ] to deeply equal [ 401, 401 ]
+
+- Expected
++ Received
+
+  [
+-   401,
+-   401,
++   404,
++   404,
+  ]
+
+ ❯ test/users-account.e2e-spec.ts:547:58
+            </failure>
+        </testcase>
+        <testcase classname="test/users-account.e2e-spec.ts" name="User account (e2e) &gt; cascades account data and removes the uploaded avatar when deleting an account" time="1.330362517">
+            <system-out>
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P06&apos;,
+  message: &apos;schema &quot;drizzle&quot; already exists, skipping&apos;,
+  file: &apos;schemacmds.c&apos;,
+  line: &apos;132&apos;,
+  routine: &apos;CreateSchemaCommand&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;42P07&apos;,
+  message: &apos;relation &quot;__drizzle_migrations&quot; already exists, skipping&apos;,
+  file: &apos;parse_utilcmd.c&apos;,
+  line: &apos;207&apos;,
+  routine: &apos;transformCreateStmt&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;recipes_categories&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;friendships&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+{
+  severity_local: &apos;NOTICE&apos;,
+  severity: &apos;NOTICE&apos;,
+  code: &apos;00000&apos;,
+  message: &apos;truncate cascades to table &quot;password_history&quot;&apos;,
+  file: &apos;tablecmds.c&apos;,
+  line: &apos;1981&apos;,
+  routine: &apos;ExecuteTruncateGuts&apos;
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>
