@@ -40,6 +40,56 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     }
   });
 
+  test('exibe o campo de confirmação de senha no cadastro', async ({ page }) => {
+    await page.goto('/register');
+
+    await expect(signUpForm(page).getByLabel('Confirm password')).toBeVisible();
+  });
+
+  test('bloqueia o cadastro quando a confirmação de senha diverge', async ({ page }) => {
+    await page.goto('/register');
+    const form = signUpForm(page);
+    await form.getByLabel('Name').fill('Senha divergente');
+    await form.getByLabel('E-mail').fill('senha-divergente@example.com');
+    await form.getByLabel('Password').fill('T0p!Secreto');
+    await form.getByLabel('Avatar URL').fill('https://example.com/avatar.png');
+
+    const confirmation = form.getByLabel('Confirm password');
+    await expect(confirmation).toBeVisible();
+    await confirmation.fill('T0p!Secreta');
+
+    await expect(form.getByRole('button', { name: 'Create account' })).toBeDisabled();
+    await expect(page).toHaveURL('/register');
+  });
+
+  test('completa cadastro, login e acesso à conta', async ({ page, request }) => {
+    const user = newUser();
+    try {
+      await page.goto('/login');
+      await page.getByRole('tab', { name: 'Sign up' }).click();
+      const form = signUpForm(page);
+      await form.getByLabel('Name').fill(user.name);
+      await form.getByLabel('E-mail').fill(user.email);
+      await form.getByLabel('Password').fill(user.password);
+      await form.getByLabel('Avatar URL').fill(user.avatarUrl);
+      await form.getByRole('button', { name: 'Create account' }).click();
+      await expect(page).toHaveURL('/login');
+
+      await loginViaUi(page, user);
+      await page.goto('/account');
+      await expect(page.getByRole('heading', { name: 'Your account' })).toBeVisible();
+    } finally {
+      await deleteAccount(request, user);
+    }
+  });
+
+  test('redireciona /account para login quando deslogado', async ({ page }) => {
+    await page.goto('/account');
+
+    await expect(page).toHaveURL('/login');
+    await expect(signInForm(page)).toBeVisible();
+  });
+
   test('entra com credenciais válidas e desloga pelo menu da conta', async ({
     page,
     testUser,

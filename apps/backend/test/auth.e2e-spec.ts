@@ -40,7 +40,7 @@ describe('Auth (e2e)', () => {
       .send({
         name: 'Maria',
         email: 'maria@email.com',
-        password: 'secret123',
+        password: 'Str0ng!Pass',
         avatarUrl: 'maria',
       })
       .expect(201);
@@ -62,7 +62,7 @@ describe('Auth (e2e)', () => {
       .send({
         name: 'Admin2',
         email: 'admin@email.com',
-        password: 'secret123',
+        password: 'Str0ng!Pass',
         avatarUrl: 'admin2',
       })
       .expect(409);
@@ -74,13 +74,14 @@ describe('Auth (e2e)', () => {
       .send({
         name: 'Maria',
         email: 'maria@email.com',
-        password: 'secret123',
+        password: 'Str0ng!Pass',
         avatarUrl: 'maria',
-      });
+      })
+      .expect(201);
 
     const response = await request(app.getHttpServer())
       .post('/auth/login')
-      .send({ email: 'maria@email.com', password: 'secret123' })
+      .send({ email: 'maria@email.com', password: 'Str0ng!Pass' })
       .expect(200);
 
     expect(typeof response.body.accessToken).toBe('string');
