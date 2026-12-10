@@ -19,6 +19,7 @@ describe('AuthService', () => {
     name: 'admin',
     email: 'admin@email.com',
     password: hashedPassword,
+    tokenVersion: 1,
     avatarUrl: 'admin',
     createdAt: new Date(),
   });
@@ -37,7 +38,9 @@ describe('AuthService', () => {
 
   beforeEach(() => {
     db = { select: vi.fn() };
-    jwtService = { signAsync: vi.fn().mockResolvedValue('signed-token') } as unknown as JwtService;
+    jwtService = {
+      signAsync: vi.fn().mockResolvedValue('signed-token'),
+    } as unknown as JwtService;
     configService = { get: vi.fn() } as unknown as ConfigService;
     service = new AuthService(
       db as unknown as Database,
@@ -56,6 +59,7 @@ describe('AuthService', () => {
     expect(jwtService.signAsync).toHaveBeenCalledWith({
       sub: 'admin@email.com',
       id: 1,
+      ver: 1,
     });
   });
 

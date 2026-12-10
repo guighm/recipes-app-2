@@ -101,6 +101,12 @@ describe('Recipes (e2e)', () => {
       .get('/recipes/999')
       .set('Authorization', `Bearer ${adminToken}`)
       .expect(404);
+
+    // Id não numérico é recusado pela validação de rota [CT-05-18].
+    await request(server)
+      .get('/recipes/abc')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(400);
   });
 
   it('lets the owner delete their recipe (204) but blocks others (403)', async () => {

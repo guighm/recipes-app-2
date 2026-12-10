@@ -6,22 +6,66 @@
   },
   "auth": {
     "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{accessToken}}" }]
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}"
+      }
+    ]
   },
   "variable": [
-    { "key": "accessToken", "value": "" },
-    { "key": "emailA", "value": "" },
-    { "key": "emailB", "value": "" },
-    { "key": "userId", "value": "" },
-    { "key": "userIdB", "value": "" },
-    { "key": "tokenB", "value": "" },
-    { "key": "recipeId", "value": "" },
-    { "key": "passwordA", "value": "Senha@Forte99" },
-    { "key": "newPassword", "value": "Outra@Forte88" },
-    { "key": "nameA", "value": "QA Postman A" },
-    { "key": "nameB", "value": "QA Postman B" },
-    { "key": "avatarA", "value": "https://example.com/avatars/qa-a.png" },
-    { "key": "avatarB", "value": "https://example.com/avatars/qa-b.png" }
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "emailA",
+      "value": ""
+    },
+    {
+      "key": "emailB",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "userIdB",
+      "value": ""
+    },
+    {
+      "key": "tokenB",
+      "value": ""
+    },
+    {
+      "key": "recipeId",
+      "value": ""
+    },
+    {
+      "key": "passwordA",
+      "value": "Senha@Forte99"
+    },
+    {
+      "key": "newPassword",
+      "value": "Outra@Forte88"
+    },
+    {
+      "key": "nameA",
+      "value": "QA Postman A"
+    },
+    {
+      "key": "nameB",
+      "value": "QA Postman B"
+    },
+    {
+      "key": "avatarA",
+      "value": "https://example.com/avatars/qa-a.png"
+    },
+    {
+      "key": "avatarB",
+      "value": "https://example.com/avatars/qa-b.png"
+    }
   ],
   "item": [
     {
@@ -64,11 +108,21 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -107,11 +161,21 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -141,12 +205,24 @@
           ],
           "request": {
             "method": "POST",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -175,12 +251,24 @@
           ],
           "request": {
             "method": "POST",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "register"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -216,12 +304,24 @@
           ],
           "request": {
             "method": "POST",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -250,12 +350,24 @@
           ],
           "request": {
             "method": "POST",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -287,8 +399,13 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
             }
           },
           "response": []
@@ -315,11 +432,18 @@
           ],
           "request": {
             "method": "GET",
-            "auth": { "type": "noauth" },
+            "auth": {
+              "type": "noauth"
+            },
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
             }
           },
           "response": []
@@ -349,11 +473,21 @@
           ],
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -379,11 +513,22 @@
           ],
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me/password",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "password"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "password"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -410,11 +555,22 @@
           ],
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me/password",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "password"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "password"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -441,11 +597,22 @@
           ],
           "request": {
             "method": "PATCH",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me/password",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "password"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "password"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -462,10 +629,12 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "// A troca de senha (P03) invalidou a sessão anterior — repasse o novo token.",
                   "pm.test('logs in with the new password', () => {",
                   "  pm.expect(pm.response.code).to.eql(200);",
                   "  const body = pm.response.json();",
                   "  pm.expect(String(body.accessToken).split('.').length).to.eql(3);",
+                  "  pm.collectionVariables.set('accessToken', body.accessToken);",
                   "});"
                 ]
               }
@@ -473,12 +642,24 @@
           ],
           "request": {
             "method": "POST",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -520,11 +701,20 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/recipes",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -556,11 +746,20 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/recipes",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -592,8 +791,12 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes"
+              ]
             }
           },
           "response": []
@@ -620,8 +823,13 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}"
+              ]
             }
           },
           "response": []
@@ -646,8 +854,13 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes/99999999",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "99999999"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "99999999"
+              ]
             }
           },
           "response": []
@@ -670,12 +883,24 @@
           ],
           "request": {
             "method": "DELETE",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenB}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}"
+              ]
             }
           },
           "response": []
@@ -709,11 +934,20 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/ingredients",
-              "host": ["{{baseUrl}}"],
-              "path": ["ingredients"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ingredients"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -745,8 +979,14 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}/ingredients",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}", "ingredients"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}",
+                "ingredients"
+              ]
             }
           },
           "response": []
@@ -775,11 +1015,20 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/steps",
-              "host": ["{{baseUrl}}"],
-              "path": ["steps"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "steps"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -810,8 +1059,14 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}/steps",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}", "steps"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}",
+                "steps"
+              ]
             }
           },
           "response": []
@@ -841,8 +1096,13 @@
             "method": "DELETE",
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}"
+              ]
             }
           },
           "response": []
@@ -866,8 +1126,13 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["recipes", "{{recipeId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recipes",
+                "{{recipeId}}"
+              ]
             }
           },
           "response": []
@@ -898,11 +1163,22 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me/friends",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "friends"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "friends"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -929,11 +1205,22 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me/friends",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "friends"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "friends"
+              ]
             },
             "body": {
               "mode": "raw",
@@ -965,8 +1252,14 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/users/me/friends",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "friends"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "friends"
+              ]
             }
           },
           "response": []
@@ -991,8 +1284,15 @@
             "method": "DELETE",
             "url": {
               "raw": "{{baseUrl}}/users/me/friends/{{userIdB}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "friends", "{{userIdB}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "friends",
+                "{{userIdB}}"
+              ]
             }
           },
           "response": []
@@ -1017,8 +1317,14 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/users/me/friends",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me", "friends"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me",
+                "friends"
+              ]
             }
           },
           "response": []
@@ -1048,22 +1354,27 @@
             "method": "DELETE",
             "url": {
               "raw": "{{baseUrl}}/users/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
             }
           },
           "response": []
         },
         {
-          "name": "Z02 — GET /auth/me após deletar a conta (erro 404)",
+          "name": "Z02 — GET /auth/me após deletar a conta (erro 401)",
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('the token no longer resolves to a user', () => {",
-                  "  pm.expect(pm.response.code).to.eql(404);",
+                  "pm.test('the guard rejects a token for a user that no longer exists', () => {",
+                  "  pm.expect(pm.response.code).to.eql(401);",
                   "});"
                 ]
               }
@@ -1073,8 +1384,13 @@
             "method": "GET",
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
             }
           },
           "response": []
@@ -1097,12 +1413,24 @@
           ],
           "request": {
             "method": "DELETE",
-            "auth": { "type": "noauth" },
-            "header": [{ "key": "Authorization", "value": "Bearer {{tokenB}}" }],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenB}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/users/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["users", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
             }
           },
           "response": []
