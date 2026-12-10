@@ -67,5 +67,5 @@ Armadilhas documentadas nos `.env.example` que valem para todo o monorepo:
 - **Sincronização entre apps**: as regras de validação de email/senha são espelhadas no backend (`apps/backend/src/common/validators/`) e no frontend (`apps/frontend/src/core/validation/`). Mudou uma, mude a outra.
 - **Lint/format**: os dois apps usam oxlint; `pnpm format` (Prettier) existe **só no backend**. O frontend não tem testes configurados.
 - **Git**: branch principal é `trunk`. Cada app tem seu `pnpm-lock.yaml` e `.gitignore` próprios; `.env.*` é ignorado exceto `.env.example`.
-- **README da raiz**: descreve as funcionalidades, as credenciais do seed admin (`admin@email.com` / `123`) e o setup — mantenha-o em sync ao mudar setup; `docs/` é reservado e ainda vazio.
+- **README da raiz**: descreve as funcionalidades, as credenciais do seed admin (`admin@email.com` / `123`) e o setup — mantenha-o em sync ao mudar setup; `docs/` guarda a matriz de rastreabilidade da Entrega Única (rastreabilidade/) e o relatório de qualidade (relatorio-qualidade.md).
 - **Schema de paridade (backend)**: as tabelas `categories`/`recipes_categories` existem só por paridade com o schema Java original — não use como referência (detalhe no AGENTS.md do backend).
