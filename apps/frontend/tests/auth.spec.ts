@@ -7,7 +7,7 @@ async function expectInvalidLoginEmail(page: Page, email: string): Promise<void>
   await page.goto('/login');
   const form = signInForm(page);
   await form.getByLabel('E-mail').fill(email);
-  await form.getByLabel('Password').fill('not-empty');
+  await form.getByLabel(/^Password\b/).fill('not-empty');
 
   await expect(form.getByText('Enter a valid e-mail.')).toBeVisible();
   await expect(form.getByRole('button', { name: 'Sign in' })).toBeDisabled();
@@ -25,7 +25,8 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
       const form = signUpForm(page);
       await form.getByLabel('Name').fill(user.name);
       await form.getByLabel('E-mail').fill(user.email);
-      await form.getByLabel('Password').fill(user.password);
+      await form.getByLabel(/^Password\b/).fill(user.password);
+      await form.getByLabel('Confirm password').fill(user.password);
       await form.getByLabel('Avatar URL').fill(user.avatarUrl);
       await form.getByRole('button', { name: 'Create account' }).click();
 
@@ -51,7 +52,7 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     const form = signUpForm(page);
     await form.getByLabel('Name').fill('Senha divergente');
     await form.getByLabel('E-mail').fill('senha-divergente@example.com');
-    await form.getByLabel('Password').fill('T0p!Secreto');
+    await form.getByLabel(/^Password\b/).fill('T0p!Secreto');
     await form.getByLabel('Avatar URL').fill('https://example.com/avatar.png');
 
     const confirmation = form.getByLabel('Confirm password');
@@ -70,7 +71,8 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
       const form = signUpForm(page);
       await form.getByLabel('Name').fill(user.name);
       await form.getByLabel('E-mail').fill(user.email);
-      await form.getByLabel('Password').fill(user.password);
+      await form.getByLabel(/^Password\b/).fill(user.password);
+      await form.getByLabel('Confirm password').fill(user.password);
       await form.getByLabel('Avatar URL').fill(user.avatarUrl);
       await form.getByRole('button', { name: 'Create account' }).click();
       await expect(page).toHaveURL('/login');
@@ -117,7 +119,7 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     await page.goto('/login');
     const form = signInForm(page);
     await form.getByLabel('E-mail').fill(testUser.email);
-    await form.getByLabel('Password').fill('Senha#Errada123');
+    await form.getByLabel(/^Password\b/).fill('Senha#Errada123');
     await form.getByRole('button', { name: 'Sign in' }).click();
 
     await expect(page.getByRole('alert')).toContainText('Invalid e-mail or password.');
@@ -131,7 +133,7 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     const submit = form.getByRole('button', { name: 'Sign in' });
 
     await form.getByLabel('E-mail').fill('valid@example.com');
-    await form.getByLabel('Password').click();
+    await form.getByLabel(/^Password\b/).click();
     await form.getByLabel('E-mail').click();
 
     await expect(form.getByText('This field is required.')).toBeVisible();
@@ -216,7 +218,7 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
 
     // E-mail inválido — erro revelado no primeiro blur (mode: onTouched).
     await form.getByLabel('E-mail').fill('nao-e-um-email');
-    await form.getByLabel('Password').click();
+    await form.getByLabel(/^Password\b/).click();
     await expect(form.getByText('Enter a valid e-mail.')).toBeVisible();
 
     // Senha vazia tocada.
@@ -230,7 +232,7 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     const form = signUpForm(page);
     await form.getByLabel('Name').fill('Senhas Fracas');
     await form.getByLabel('E-mail').fill('fraca@exemplo.com');
-    await form.getByLabel('Password').fill('fraca123');
+    await form.getByLabel(/^Password\b/).fill('fraca123');
     await form.getByLabel('Avatar URL').fill('https://picsum.photos/seed/fraca/96/96');
     await form.getByLabel('Avatar URL').click();
 
@@ -245,7 +247,8 @@ test.describe('Fluxo 1 — Cadastro, login e logout', () => {
     const form = signUpForm(page);
     await form.getByLabel('Name').fill(testUser.name);
     await form.getByLabel('E-mail').fill(testUser.email);
-    await form.getByLabel('Password').fill(testUser.password);
+    await form.getByLabel(/^Password\b/).fill(testUser.password);
+    await form.getByLabel('Confirm password').fill(testUser.password);
     await form.getByLabel('Avatar URL').fill(testUser.avatarUrl);
     await form.getByRole('button', { name: 'Create account' }).click();
 

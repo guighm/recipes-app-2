@@ -34,6 +34,21 @@ const registerSchema = z.object({
   avatarUrl: z.string().min(1, 'This field is required.').max(AVATAR_URL_MAX_LENGTH),
 });
 
+// A confirmação é valida apenas no formulário (o backend não a recebe).
+const registerFormSchema = registerSchema
+  .extend({
+    confirmPassword: z
+      .string()
+      .min(1, 'This field is required.')
+      .max(PASSWORD_MAX_LENGTH),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match.",
+    path: ['confirmPassword'],
+  });
+
+type RegisterFormValues = z.infer<typeof registerFormSchema>;
+
 export default function RegisterForm() {
   const navigate = useNavigate();
   const [apiError, setApiError] = useState<string | null>(null);
@@ -42,12 +57,13 @@ export default function RegisterForm() {
     register,
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
-  } = useForm<RegisterDTO>({
-    resolver: zodResolver(registerSchema),
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerFormSchema),
     mode: 'onTouched',
   });
 
-  const onSubmit = async (dto: RegisterDTO) => {
+  const onSubmit = async ({ password, name, email, avatarUrl }: RegisterFormValues) => {
+    const dto: RegisterDTO = { name, email, password, avatarUrl };
     setApiError(null);
     try {
       await apiFetch('/users/register', {
@@ -91,6 +107,15 @@ export default function RegisterForm() {
           maxLength={PASSWORD_MAX_LENGTH}
           registration={register('password')}
           error={errors.password?.message}
+        />
+        <TextField
+          label="Confirm password"
+          type="password"
+          placeholder="Repeat the password"
+          required
+          maxLength={PASSWORD_MAX_LENGTH}
+          registration={register('confirmPassword')}
+          error={errors.confirmPassword?.message}
         />
         <TextField
           label="Avatar URL"

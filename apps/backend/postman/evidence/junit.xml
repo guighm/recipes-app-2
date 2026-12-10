@@ -1,111 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="Entrega Única — Testes de API (recipes-app)" tests="33" time="1.333">
-  <testsuite name="Setup e cadastro / R01 — POST /users/register (usuário A)" id="a6024f27-4f3b-453e-a8d2-1d15b7b419ec" timestamp="2026-12-09T06:27:45.065Z" tests="3" failures="0" errors="0" time="0.092">
-    <testcase name="returns 201 Created" time="0.092" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
-    <testcase name="body has the documented user fields" time="0.092" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
-    <testcase name="201 sets Location header to /users/:id" time="0.092" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
+<testsuites name="Entrega Única — Testes de API (recipes-app)" tests="33" time="0.800">
+  <testsuite name="Setup e cadastro / R01 — POST /users/register (usuário A)" id="ad879129-5704-4427-b90b-92d2faa24d82" timestamp="2026-12-10T14:48:21.938Z" tests="3" failures="0" errors="0" time="0.078">
+    <testcase name="returns 201 Created" time="0.078" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
+    <testcase name="body has the documented user fields" time="0.078" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
+    <testcase name="201 sets Location header to /users/:id" time="0.078" classname="SetupECadastroR01PostUsersRegisterUsuarioA"/>
   </testsuite>
-  <testsuite name="Setup e cadastro / R02 — POST /users/register (usuário B, usado nos testes de amizade e de propriedade)" id="56bdf2b0-a082-4247-ab8b-a7e399f00772" timestamp="2026-12-09T06:27:45.065Z" tests="2" failures="0" errors="0" time="0.068">
-    <testcase name="returns 201 Created" time="0.068" classname="SetupECadastroR02PostUsersRegisterUsuarioBUsadoNosTestesDeAmizadeEDePropriedade"/>
-    <testcase name="saves userIdB for the friends/ownership tests" time="0.068" classname="SetupECadastroR02PostUsersRegisterUsuarioBUsadoNosTestesDeAmizadeEDePropriedade"/>
+  <testsuite name="Setup e cadastro / R02 — POST /users/register (usuário B, usado nos testes de amizade e de propriedade)" id="8def2e55-d4ac-4801-b11c-21fb01971e2f" timestamp="2026-12-10T14:48:21.938Z" tests="2" failures="0" errors="0" time="0.063">
+    <testcase name="returns 201 Created" time="0.063" classname="SetupECadastroR02PostUsersRegisterUsuarioBUsadoNosTestesDeAmizadeEDePropriedade"/>
+    <testcase name="saves userIdB for the friends/ownership tests" time="0.063" classname="SetupECadastroR02PostUsersRegisterUsuarioBUsadoNosTestesDeAmizadeEDePropriedade"/>
   </testsuite>
-  <testsuite name="Setup e cadastro / R03 — POST /auth/login (usuário B, guarda token para o cenário de 403)" id="bcc8b69f-f484-428e-9e03-edee0846a055" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.069">
-    <testcase name="returns 200 with a JWT-like accessToken" time="0.069" classname="SetupECadastroR03PostAuthLoginUsuarioBGuardaTokenParaOCenarioDe403"/>
+  <testsuite name="Setup e cadastro / R03 — POST /auth/login (usuário B, guarda token para o cenário de 403)" id="781f2783-d455-444a-99e9-29c932a0f289" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.057">
+    <testcase name="returns 200 with a JWT-like accessToken" time="0.057" classname="SetupECadastroR03PostAuthLoginUsuarioBGuardaTokenParaOCenarioDe403"/>
   </testsuite>
-  <testsuite name="Setup e cadastro / U04 — POST /users/register com e-mail duplicado (erro 409)" id="da678d2f-87b7-450f-b1f2-e104761df303" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.004">
-    <testcase name="returns 409 Conflict" time="0.004" classname="SetupECadastroU04PostUsersRegisterComEMailDuplicadoErro409"/>
+  <testsuite name="Setup e cadastro / U04 — POST /users/register com e-mail duplicado (erro 409)" id="dcc378bb-c1a0-4a9c-8e2f-937cad6e2764" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="returns 409 Conflict" time="0.003" classname="SetupECadastroU04PostUsersRegisterComEMailDuplicadoErro409"/>
   </testsuite>
-  <testsuite name="Autenticação / R04 — POST /auth/login com credenciais válidas" id="44262658-89d1-41d6-adbb-041978fe9d87" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.066">
-    <testcase name="returns 200 with JWT payload" time="0.066" classname="AutenticacaoR04PostAuthLoginComCredenciaisValidas"/>
+  <testsuite name="Autenticação / R04 — POST /auth/login com credenciais válidas" id="cb96883f-8ba5-4592-b7e4-d1cc4a4ee13f" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.057">
+    <testcase name="returns 200 with JWT payload" time="0.057" classname="AutenticacaoR04PostAuthLoginComCredenciaisValidas"/>
   </testsuite>
-  <testsuite name="Autenticação / R05 — POST /auth/login com senha errada (erro 401)" id="19fd2bf4-4ff8-4625-af61-b4adf05239ed" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.071">
-    <testcase name="returns 401 Unauthorized" time="0.071" classname="AutenticacaoR05PostAuthLoginComSenhaErradaErro401"/>
+  <testsuite name="Autenticação / R05 — POST /auth/login com senha errada (erro 401)" id="4332ed17-d4fe-48dc-98e1-cfbf29deb0e0" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.057">
+    <testcase name="returns 401 Unauthorized" time="0.057" classname="AutenticacaoR05PostAuthLoginComSenhaErradaErro401"/>
   </testsuite>
-  <testsuite name="Autenticação / R06 — GET /auth/me (usuário autenticado)" id="d3849e42-83de-462c-858a-95902c303383" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.007">
-    <testcase name="returns 200 with the profile of the authenticated user" time="0.007" classname="AutenticacaoR06GetAuthMeUsuarioAutenticado"/>
+  <testsuite name="Autenticação / R06 — GET /auth/me (usuário autenticado)" id="25e1ccb5-710e-4b84-88ed-446ce045a391" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="returns 200 with the profile of the authenticated user" time="0.004" classname="AutenticacaoR06GetAuthMeUsuarioAutenticado"/>
   </testsuite>
-  <testsuite name="Autenticação / G01 — GET /auth/me sem token (erro 401)" id="ae74085c-5e76-46f8-83ab-725dc7a05a48" timestamp="2026-12-09T06:27:45.065Z" tests="2" failures="0" errors="0" time="0.004">
-    <testcase name="rejects the request without a bearer token" time="0.004" classname="AutenticacaoG01GetAuthMeSemTokenErro401"/>
-    <testcase name="does not leak any user data" time="0.004" classname="AutenticacaoG01GetAuthMeSemTokenErro401"/>
+  <testsuite name="Autenticação / G01 — GET /auth/me sem token (erro 401)" id="2ecdd694-6168-4690-a589-1b1a5a0738c6" timestamp="2026-12-10T14:48:21.938Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="rejects the request without a bearer token" time="0.002" classname="AutenticacaoG01GetAuthMeSemTokenErro401"/>
+    <testcase name="does not leak any user data" time="0.002" classname="AutenticacaoG01GetAuthMeSemTokenErro401"/>
   </testsuite>
-  <testsuite name="Perfil / R07 — PATCH /users/me (atualiza o nome)" id="54bc944a-b071-4c3a-aebb-7f470685f878" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.013">
-    <testcase name="returns 200 with the updated name and unchanged e-mail" time="0.013" classname="PerfilR07PatchUsersMeAtualizaONome"/>
+  <testsuite name="Perfil / R07 — PATCH /users/me (atualiza o nome)" id="1769cb66-e086-4ecd-96da-8fbb8b2d2a71" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.007">
+    <testcase name="returns 200 with the updated name and unchanged e-mail" time="0.007" classname="PerfilR07PatchUsersMeAtualizaONome"/>
   </testsuite>
-  <testsuite name="Perfil / P01 — PATCH /users/me/password com senha atual errada (erro 401)" id="e7ef37e9-c097-4ed2-8bba-995ef2373453" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.094">
-    <testcase name="returns 401 when currentPassword is wrong" time="0.094" classname="PerfilP01PatchUsersMePasswordComSenhaAtualErradaErro401"/>
+  <testsuite name="Perfil / P01 — PATCH /users/me/password com senha atual errada (erro 401)" id="7dac5282-6d3e-434f-9f89-faa2f34599ad" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.058">
+    <testcase name="returns 401 when currentPassword is wrong" time="0.058" classname="PerfilP01PatchUsersMePasswordComSenhaAtualErradaErro401"/>
   </testsuite>
-  <testsuite name="Perfil / P02 — PATCH /users/me/password com senha repetida (erro 409)" id="0ed831c9-cc17-4946-8009-519775fa4795" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.143">
-    <testcase name="returns 409 when the new password repeats the current one" time="0.143" classname="PerfilP02PatchUsersMePasswordComSenhaRepetidaErro409"/>
+  <testsuite name="Perfil / P02 — PATCH /users/me/password com senha repetida (erro 409)" id="727e29ec-8345-4dec-b3f2-16532a36e0d2" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.112">
+    <testcase name="returns 409 when the new password repeats the current one" time="0.112" classname="PerfilP02PatchUsersMePasswordComSenhaRepetidaErro409"/>
   </testsuite>
-  <testsuite name="Perfil / P03 — PATCH /users/me/password (troca válida)" id="be94ca30-cc6b-407f-8968-376f71adb13b" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.318">
-    <testcase name="returns 204 No Content" time="0.318" classname="PerfilP03PatchUsersMePasswordTrocaValida"/>
+  <testsuite name="Perfil / P03 — PATCH /users/me/password (troca válida)" id="28ddf838-94a0-4b36-975e-ef570563f495" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.170">
+    <testcase name="returns 204 No Content" time="0.170" classname="PerfilP03PatchUsersMePasswordTrocaValida"/>
   </testsuite>
-  <testsuite name="Perfil / P04 — POST /auth/login com a nova senha (confirma a troca)" id="b1e692b7-d792-44f2-b59c-909386d73f23" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.077">
-    <testcase name="logs in with the new password" time="0.077" classname="PerfilP04PostAuthLoginComANovaSenhaConfirmaATroca"/>
+  <testsuite name="Perfil / P04 — POST /auth/login com a nova senha (confirma a troca)" id="9cc2a41c-58d5-4b21-a76e-dae63ce415ea" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.058">
+    <testcase name="logs in with the new password" time="0.058" classname="PerfilP04PostAuthLoginComANovaSenhaConfirmaATroca"/>
   </testsuite>
-  <testsuite name="Receitas / F01 — POST /recipes (receita válida)" id="9605901e-f62a-4737-839d-d84d0d7838dd" timestamp="2026-12-09T06:27:45.065Z" tests="3" failures="0" errors="0" time="0.018">
-    <testcase name="returns 201 with the created recipe" time="0.018" classname="ReceitasF01PostRecipesReceitaValida"/>
-    <testcase name="the recipe belongs to the authenticated user" time="0.018" classname="ReceitasF01PostRecipesReceitaValida"/>
-    <testcase name="201 sets Location header to /recipes/:id" time="0.018" classname="ReceitasF01PostRecipesReceitaValida"/>
+  <testsuite name="Receitas / F01 — POST /recipes (receita válida)" id="1f5a5f2b-7939-4152-b152-938520151920" timestamp="2026-12-10T14:48:21.938Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="returns 201 with the created recipe" time="0.004" classname="ReceitasF01PostRecipesReceitaValida"/>
+    <testcase name="the recipe belongs to the authenticated user" time="0.004" classname="ReceitasF01PostRecipesReceitaValida"/>
+    <testcase name="201 sets Location header to /recipes/:id" time="0.004" classname="ReceitasF01PostRecipesReceitaValida"/>
   </testsuite>
-  <testsuite name="Receitas / F02 — POST /recipes com imageUrl vazio (erro 400)" id="fdedf343-7849-4fa5-a808-e9de67a5f750" timestamp="2026-12-09T06:27:45.065Z" tests="2" failures="0" errors="0" time="0.010">
-    <testcase name="returns 400 Bad Request" time="0.010" classname="ReceitasF02PostRecipesComImageUrlVazioErro400"/>
-    <testcase name="points the validation error at imageUrl" time="0.010" classname="ReceitasF02PostRecipesComImageUrlVazioErro400"/>
+  <testsuite name="Receitas / F02 — POST /recipes com imageUrl vazio (erro 400)" id="13a3b706-202c-44cf-946b-c24b318283e6" timestamp="2026-12-10T14:48:21.938Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="returns 400 Bad Request" time="0.003" classname="ReceitasF02PostRecipesComImageUrlVazioErro400"/>
+    <testcase name="points the validation error at imageUrl" time="0.003" classname="ReceitasF02PostRecipesComImageUrlVazioErro400"/>
   </testsuite>
-  <testsuite name="Receitas / F03 — GET /recipes (listagem global)" id="2003cdff-7d67-43b9-995e-83f54d53d529" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.010">
-    <testcase name="returns 200 with a list containing the created recipe" time="0.010" classname="ReceitasF03GetRecipesListagemGlobal"/>
+  <testsuite name="Receitas / F03 — GET /recipes (listagem global)" id="17773d30-48eb-4034-9bfa-1944f7fae283" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="returns 200 with a list containing the created recipe" time="0.003" classname="ReceitasF03GetRecipesListagemGlobal"/>
   </testsuite>
-  <testsuite name="Receitas / F04 — GET /recipes/:id (receita existente)" id="d50507f5-d7f6-416e-8052-a332c3ddf890" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.012">
-    <testcase name="returns 200 with the requested recipe" time="0.012" classname="ReceitasF04GetRecipesIdReceitaExistente"/>
+  <testsuite name="Receitas / F04 — GET /recipes/:id (receita existente)" id="5778aca9-76df-4637-bed7-1a4c18b1adf4" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="returns 200 with the requested recipe" time="0.003" classname="ReceitasF04GetRecipesIdReceitaExistente"/>
   </testsuite>
-  <testsuite name="Receitas / F05 — GET /recipes/99999999 (erro 404)" id="eee1436c-ff0b-4ee5-aef8-cc078ce63680" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.011">
-    <testcase name="returns 404 Not Found" time="0.011" classname="ReceitasF05GetRecipes99999999Erro404"/>
+  <testsuite name="Receitas / F05 — GET /recipes/99999999 (erro 404)" id="c8b5feca-a09f-4791-ab41-ae3c3db68e5c" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="returns 404 Not Found" time="0.004" classname="ReceitasF05GetRecipes99999999Erro404"/>
   </testsuite>
-  <testsuite name="Receitas / F06 — DELETE /recipes/:id de outro usuário (erro 403)" id="0392b4e8-0c9d-45ed-8e6e-8fc4120f1a2d" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.006">
-    <testcase name="forbids deleting a recipe owned by another user" time="0.006" classname="ReceitasF06DeleteRecipesIdDeOutroUsuarioErro403"/>
+  <testsuite name="Receitas / F06 — DELETE /recipes/:id de outro usuário (erro 403)" id="71009db6-298d-4b1a-99c1-438d82efc634" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="forbids deleting a recipe owned by another user" time="0.004" classname="ReceitasF06DeleteRecipesIdDeOutroUsuarioErro403"/>
   </testsuite>
-  <testsuite name="Ingredientes e passos / I01 — POST /ingredients (ingrediente avulso)" id="66395c4f-648c-4647-97dd-3d4e9841ec3d" timestamp="2026-12-09T06:27:45.065Z" tests="2" failures="0" errors="0" time="0.015">
-    <testcase name="returns 201 with the created ingredient" time="0.015" classname="IngredientesEPassosI01PostIngredientsIngredienteAvulso"/>
-    <testcase name="201 sets Location header to /ingredients/:id" time="0.015" classname="IngredientesEPassosI01PostIngredientsIngredienteAvulso"/>
+  <testsuite name="Ingredientes e passos / I01 — POST /ingredients (ingrediente avulso)" id="6df4e7db-1545-4560-92d3-273e85b0573c" timestamp="2026-12-10T14:48:21.938Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="returns 201 with the created ingredient" time="0.005" classname="IngredientesEPassosI01PostIngredientsIngredienteAvulso"/>
+    <testcase name="201 sets Location header to /ingredients/:id" time="0.005" classname="IngredientesEPassosI01PostIngredientsIngredienteAvulso"/>
   </testsuite>
-  <testsuite name="Ingredientes e passos / I02 — GET /recipes/:id/ingredients (leitura aninhada prova o vínculo)" id="43358867-f73c-47b0-8155-c37b813cb59f" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.018">
-    <testcase name="list contains the created ingredient" time="0.018" classname="IngredientesEPassosI02GetRecipesIdIngredientsLeituraAninhadaProvaOVinculo"/>
+  <testsuite name="Ingredientes e passos / I02 — GET /recipes/:id/ingredients (leitura aninhada prova o vínculo)" id="f394d550-e3c0-4636-ad80-b06c05aa90f4" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="list contains the created ingredient" time="0.003" classname="IngredientesEPassosI02GetRecipesIdIngredientsLeituraAninhadaProvaOVinculo"/>
   </testsuite>
-  <testsuite name="Ingredientes e passos / S01 — POST /steps (passo avulso)" id="06cc84f3-0dee-433c-90d5-f33a4807ca7c" timestamp="2026-12-09T06:27:45.065Z" tests="2" failures="0" errors="0" time="0.023">
-    <testcase name="returns 201 with the created step" time="0.023" classname="IngredientesEPassosS01PostStepsPassoAvulso"/>
-    <testcase name="201 sets Location header to /steps/:id" time="0.023" classname="IngredientesEPassosS01PostStepsPassoAvulso"/>
+  <testsuite name="Ingredientes e passos / S01 — POST /steps (passo avulso)" id="557efcc6-70ab-445c-bdda-dcc2022ada5b" timestamp="2026-12-10T14:48:21.938Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="returns 201 with the created step" time="0.005" classname="IngredientesEPassosS01PostStepsPassoAvulso"/>
+    <testcase name="201 sets Location header to /steps/:id" time="0.005" classname="IngredientesEPassosS01PostStepsPassoAvulso"/>
   </testsuite>
-  <testsuite name="Ingredientes e passos / S02 — GET /recipes/:id/steps (leitura aninhada prova o vínculo)" id="6f12ad2c-1daa-4cac-b1b5-836c16aa5cdc" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.012">
-    <testcase name="list contains the created step" time="0.012" classname="IngredientesEPassosS02GetRecipesIdStepsLeituraAninhadaProvaOVinculo"/>
+  <testsuite name="Ingredientes e passos / S02 — GET /recipes/:id/steps (leitura aninhada prova o vínculo)" id="8033ddcf-4590-4ecd-ad1e-90924bf525c1" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="list contains the created step" time="0.003" classname="IngredientesEPassosS02GetRecipesIdStepsLeituraAninhadaProvaOVinculo"/>
   </testsuite>
-  <testsuite name="Receitas — remoção pelo dono / F07 — DELETE /recipes/:id pelo dono" id="8f68c178-339e-4ff0-8eb7-972ca26b0bbf" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.017">
-    <testcase name="returns 204 No Content" time="0.017" classname="ReceitasRemocaoPeloDonoF07DeleteRecipesIdPeloDono"/>
+  <testsuite name="Receitas — remoção pelo dono / F07 — DELETE /recipes/:id pelo dono" id="4a3d350b-0f99-4808-9c81-d7f9f7f557a5" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="returns 204 No Content" time="0.004" classname="ReceitasRemocaoPeloDonoF07DeleteRecipesIdPeloDono"/>
   </testsuite>
-  <testsuite name="Receitas — remoção pelo dono / F08 — GET /recipes/:id pós-delete (erro 404)" id="eb8d4bf9-a309-40f6-b213-f881e156b3a3" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.010">
-    <testcase name="the deleted recipe is really gone" time="0.010" classname="ReceitasRemocaoPeloDonoF08GetRecipesIdPosDeleteErro404"/>
+  <testsuite name="Receitas — remoção pelo dono / F08 — GET /recipes/:id pós-delete (erro 404)" id="d11dbf02-cb08-4e44-bed0-32d8eeb03d7d" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="the deleted recipe is really gone" time="0.003" classname="ReceitasRemocaoPeloDonoF08GetRecipesIdPosDeleteErro404"/>
   </testsuite>
-  <testsuite name="Amizades / A01 — POST /users/me/friends (adiciona o usuário B)" id="7a84cc3a-cb9a-4203-9edc-327c0487de3e" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.038">
-    <testcase name="returns 201 with the friend profile" time="0.038" classname="AmizadesA01PostUsersMeFriendsAdicionaOUsuarioB"/>
+  <testsuite name="Amizades / A01 — POST /users/me/friends (adiciona o usuário B)" id="bc32fd58-036e-48f5-bde3-d7106ae8f9d2" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="returns 201 with the friend profile" time="0.005" classname="AmizadesA01PostUsersMeFriendsAdicionaOUsuarioB"/>
   </testsuite>
-  <testsuite name="Amizades / A02 — POST /users/me/friends com o próprio id (erro 400)" id="475216a8-a285-4fdb-a773-5d839d485102" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.012">
-    <testcase name="rejects a self-friendship with 400" time="0.012" classname="AmizadesA02PostUsersMeFriendsComOProprioIdErro400"/>
+  <testsuite name="Amizades / A02 — POST /users/me/friends com o próprio id (erro 400)" id="ab195d71-7789-4008-b9ff-9bcf546c8322" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="rejects a self-friendship with 400" time="0.002" classname="AmizadesA02PostUsersMeFriendsComOProprioIdErro400"/>
   </testsuite>
-  <testsuite name="Amizades / A03 — GET /users/me/friends (a amizade e nada além dela)" id="8aa5648c-a13a-4d5c-9977-4c11740e3fb4" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.014">
-    <testcase name="lists exactly the one friendship created" time="0.014" classname="AmizadesA03GetUsersMeFriendsAAmizadeENadaAlemDela"/>
+  <testsuite name="Amizades / A03 — GET /users/me/friends (a amizade e nada além dela)" id="dda1c4e0-1b21-42ea-a53c-f33619fec98e" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="lists exactly the one friendship created" time="0.003" classname="AmizadesA03GetUsersMeFriendsAAmizadeENadaAlemDela"/>
   </testsuite>
-  <testsuite name="Amizades / A04 — DELETE /users/me/friends/:friendId" id="b8fc0f90-2db8-428b-afb7-bb9d66afb914" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.020">
-    <testcase name="returns 204 No Content" time="0.020" classname="AmizadesA04DeleteUsersMeFriendsFriendId"/>
+  <testsuite name="Amizades / A04 — DELETE /users/me/friends/:friendId" id="1f04421b-89f6-456b-9c9d-2edd521ecbcb" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.006">
+    <testcase name="returns 204 No Content" time="0.006" classname="AmizadesA04DeleteUsersMeFriendsFriendId"/>
   </testsuite>
-  <testsuite name="Amizades / A05 — GET /users/me/friends após a remoção (lista vazia)" id="7f3925ae-8ddd-429a-a3c0-12aed53407e7" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.013">
-    <testcase name="the friendship no longer appears" time="0.013" classname="AmizadesA05GetUsersMeFriendsAposARemocaoListaVazia"/>
+  <testsuite name="Amizades / A05 — GET /users/me/friends após a remoção (lista vazia)" id="80f0e502-0533-41ba-8080-2f008474e872" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="the friendship no longer appears" time="0.004" classname="AmizadesA05GetUsersMeFriendsAposARemocaoListaVazia"/>
   </testsuite>
-  <testsuite name="Cleanup / Z01 — DELETE /users/me (usuário A)" id="53ab7c73-188a-440f-98e5-69f05d6f6a22" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.023">
-    <testcase name="returns 204 No Content" time="0.023" classname="CleanupZ01DeleteUsersMeUsuarioA"/>
+  <testsuite name="Cleanup / Z01 — DELETE /users/me (usuário A)" id="286ff128-9f5c-4ab8-8b80-a7bf8a692ad5" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="returns 204 No Content" time="0.004" classname="CleanupZ01DeleteUsersMeUsuarioA"/>
   </testsuite>
-  <testsuite name="Cleanup / Z02 — GET /auth/me após deletar a conta (erro 404)" id="97b2fd74-345b-4887-962e-b78ccd0cc2b0" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.008">
-    <testcase name="the token no longer resolves to a user" time="0.008" classname="CleanupZ02GetAuthMeAposDeletarAContaErro404"/>
+  <testsuite name="Cleanup / Z02 — GET /auth/me após deletar a conta (erro 404)" id="6d757bf4-29c3-45cc-8239-1b801bb5f70d" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="the token no longer resolves to a user" time="0.003" classname="CleanupZ02GetAuthMeAposDeletarAContaErro404"/>
   </testsuite>
-  <testsuite name="Cleanup / Z03 — DELETE /users/me (usuário B)" id="33287fb0-f49b-41b1-a639-0e3706e82981" timestamp="2026-12-09T06:27:45.065Z" tests="1" failures="0" errors="0" time="0.017">
-    <testcase name="returns 204 No Content" time="0.017" classname="CleanupZ03DeleteUsersMeUsuarioB"/>
+  <testsuite name="Cleanup / Z03 — DELETE /users/me (usuário B)" id="c21edce8-0449-440a-b40f-5b07cdb99e4e" timestamp="2026-12-10T14:48:21.938Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="returns 204 No Content" time="0.003" classname="CleanupZ03DeleteUsersMeUsuarioB"/>
   </testsuite>
 </testsuites>

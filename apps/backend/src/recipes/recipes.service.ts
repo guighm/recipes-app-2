@@ -26,8 +26,12 @@ const RECIPE_COLUMNS = {
 export class RecipesService {
   constructor(@Inject(DRIZZLE) private readonly db: Database) {}
 
-  async list() {
-    return this.db.select(RECIPE_COLUMNS).from(recipes).orderBy(asc(recipes.id));
+  async list(user: AuthUser) {
+    return this.db
+      .select(RECIPE_COLUMNS)
+      .from(recipes)
+      .where(eq(recipes.userId, user.id))
+      .orderBy(asc(recipes.id));
   }
 
   async getById(id: number) {

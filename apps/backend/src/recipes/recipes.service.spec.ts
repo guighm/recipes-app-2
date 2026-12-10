@@ -92,6 +92,23 @@ describe('RecipesService', () => {
     });
   });
 
+  describe('list', () => {
+    it('lists only the recipes owned by the current user', async () => {
+      const whereMock = vi.fn().mockReturnThis();
+      const orderByMock = vi.fn().mockResolvedValue([recipeRow]);
+      const fromMock = vi.fn().mockReturnValue({ where: whereMock, orderBy: orderByMock });
+      db.select.mockReturnValue({ from: fromMock });
+
+      await expect(service.list(user)).resolves.toEqual([recipeRow]);
+
+      // A listagem é a query com where em userId — não um select sem filtro.
+      expect(fromMock).toHaveBeenCalled();
+      expect(whereMock).toHaveBeenCalledTimes(1);
+      expect(whereMock.mock.calls[0][0]).toBeDefined();
+      expect(orderByMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('getById', () => {
     it('throws NotFoundException when the recipe does not exist', async () => {
       mockSelect([]);
