@@ -32,15 +32,16 @@ export class RecipesController {
   constructor(private readonly recipesService: RecipesService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List all recipes' })
+  @ApiOperation({ summary: 'List the recipes owned by the current user' })
   @ApiResponse({ status: 200, description: 'List of recipes', type: [RecipeDto] })
   @ApiResponse({
     status: 401,
     description: 'Missing or invalid access token',
     type: ErrorResponseDto,
   })
-  list() {
-    return this.recipesService.list();
+  list(@Req() req: Request) {
+    const user = req.user as AuthUser;
+    return this.recipesService.list(user);
   }
 
   @Get(':id')

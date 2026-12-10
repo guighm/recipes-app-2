@@ -30,13 +30,13 @@ describe('Recipes (e2e)', () => {
     await request(server).post('/users/register').send({
       name: 'Maria',
       email: 'maria@email.com',
-      password: 'secret123',
+      password: 'Str0ng!Pass',
       avatarUrl: 'maria',
     });
 
     const loginMaria = await request(server)
       .post('/auth/login')
-      .send({ email: 'maria@email.com', password: 'secret123' });
+      .send({ email: 'maria@email.com', password: 'Str0ng!Pass' });
     mariaToken = loginMaria.body.accessToken;
   });
 
@@ -75,6 +75,13 @@ describe('Recipes (e2e)', () => {
       .post('/recipes')
       .set('Authorization', `Bearer ${adminToken}`)
       .send(recipePayload);
+
+    // A listagem é por usuário: Maria não vê a receita do admin.
+    await request(server)
+      .get('/recipes')
+      .set('Authorization', `Bearer ${mariaToken}`)
+      .expect(200)
+      .expect([]);
 
     await request(server)
       .get('/recipes')
