@@ -7,7 +7,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { compare, hash } from 'bcryptjs';
-import { and, eq, ne } from 'drizzle-orm';
+import { and, eq, ne, sql } from 'drizzle-orm';
 import { randomUUID } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -121,7 +121,9 @@ export class UsersService {
       throw new UnauthorizedException('Current password is incorrect');
     }
 
-    if (await this.wasPasswordUsedBefore(userId, dto.newPassword, user.password)) {
+    if (
+      await this.wasPasswordUsedBefore(userId, dto.newPassword, user.password)
+    ) {
       throw new ConflictException(
         'New password must be different from a previously used password',
       );
@@ -133,9 +135,14 @@ export class UsersService {
         password: user.password,
         createdAt: new Date(),
       });
+      // A troca de senha invalida os tokens emitidos antes [CT-04-14]: o
+      // guard compara a versão do JWT com a `token_version` vigente.
       await tx
         .update(users)
-        .set({ password: await hash(dto.newPassword, BCRYPT_ROUNDS) })
+        .set({
+          password: await hash(dto.newPassword, BCRYPT_ROUNDS),
+          tokenVersion: sql`${users.tokenVersion} + 1`,
+        })
         .where(eq(users.id, userId));
     });
   }
@@ -163,7 +170,10 @@ export class UsersService {
     return false;
   }
 
-  async updateAvatar(userId: number, file: Express.Multer.File): Promise<UserDto> {
+  async updateAvatar(
+    userId: number,
+    file: Express.Multer.File,
+  ): Promise<UserDto> {
     const [existing] = await this.db
       .select({ avatarUrl: users.avatarUrl })
       .from(users)
