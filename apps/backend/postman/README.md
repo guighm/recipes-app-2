@@ -78,7 +78,7 @@ funcionalidades documentadas no README e no Swagger (`/docs`):
 | P01 | `PATCH /users/me/password` (senha atual errada) | **401** | REQ-03 |
 | P02 | `PATCH /users/me/password` (senha repetida) | **409** (histórico/igual à atual) | REQ-03 |
 | P03 | `PATCH /users/me/password` | 204 sem corpo | REQ-03 |
-| P04 | `POST /auth/login` (nova senha) | 200 — confirma a troca efetivada | REQ-03 |
+| P04 | `POST /auth/login` (nova senha) | 200 — confirma a troca e repassa o novo `accessToken` (a troca de senha invalida a sessão anterior) | REQ-03 |
 | F01 | `POST /recipes` | 201, header `Location: /recipes/:id`, `userId` do dono | REQ-04 |
 | F02 | `POST /recipes` (`imageUrl` vazio) | **400** apontando o campo `imageUrl` | REQ-04, REQ-08 |
 | F03 | `GET /recipes` | 200, lista contém a receita criada (listagem global) | REQ-04 |
@@ -97,7 +97,7 @@ funcionalidades documentadas no README e no Swagger (`/docs`):
 | A04 | `DELETE /users/me/friends/:friendId` | 204 sem corpo | REQ-07 |
 | A05 | `GET /users/me/friends` (pós-delete) | 200, lista vazia | REQ-07 |
 | Z01 | `DELETE /users/me` | 204 (cleanup do usuário A) | REQ-03 |
-| Z02 | `GET /auth/me` (pós-delete) | **404** — token não resolve mais usuário | REQ-02, REQ-08 |
+| Z02 | `GET /auth/me` (pós-delete) | **401** — o guard recusa o token de um usuário que não existe mais | REQ-02, REQ-08 |
 | Z03 | `DELETE /users/me` (usuário B) | 204 (cleanup do usuário B) | REQ-03 |
 
 ## Cobertura de endpoints

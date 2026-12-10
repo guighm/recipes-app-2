@@ -83,6 +83,16 @@ describe('User account (e2e)', () => {
       .send({ currentPassword, newPassword });
   }
 
+  // A troca de senha invalida o token vigente [CT-04-14]; os fluxos que
+  // trocam a senha mais de uma vez precisam reautenticar entre as trocas.
+  async function relogin(email: string, password: string): Promise<string> {
+    const login = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email, password })
+      .expect(200);
+    return login.body.accessToken as string;
+  }
+
   async function uploadAvatar(
     token: string,
     file: Buffer,
@@ -261,7 +271,9 @@ describe('User account (e2e)', () => {
     await changePassword(user.token, INITIAL_PASSWORD, secondPassword).expect(
       204,
     );
+    user.token = await relogin(user.email, secondPassword);
     await changePassword(user.token, secondPassword, thirdPassword).expect(204);
+    user.token = await relogin(user.email, thirdPassword);
     await changePassword(user.token, thirdPassword, secondPassword).expect(409);
   });
 
@@ -273,7 +285,9 @@ describe('User account (e2e)', () => {
 
     await changePassword(user.token, INITIAL_PASSWORD, 'Ab1!def').expect(400);
     await changePassword(user.token, INITIAL_PASSWORD, password8).expect(204);
+    user.token = await relogin(user.email, password8);
     await changePassword(user.token, password8, password72).expect(204);
+    user.token = await relogin(user.email, password72);
     await changePassword(user.token, password72, password73).expect(400);
 
     await request(app.getHttpServer())
@@ -548,7 +562,7 @@ describe('User account (e2e)', () => {
   });
 
   it('cascades account data and removes the uploaded avatar when deleting an account', async () => {
-    const user = await registerUser();
+    let user = await registerUser();
     const friend = await registerUser();
     const server = app.getHttpServer();
     const recipe = await request(server)
@@ -586,6 +600,14 @@ describe('User account (e2e)', () => {
     await changePassword(user.token, INITIAL_PASSWORD, 'NewStr0ng!Pass').expect(
       204,
     );
+
+    // A troca de senha invalida o token emitido antes [CT-04-14]: o teste
+    // reautentica e passa a operar com a sessão vigente.
+    const reloginResponse = await request(server)
+      .post('/auth/login')
+      .send({ email: user.email, password: 'NewStr0ng!Pass' })
+      .expect(200);
+    user = { ...user, token: reloginResponse.body.accessToken as string };
 
     const avatar = await uploadAvatar(
       user.token,
