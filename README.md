@@ -90,7 +90,7 @@ Duas suítes cobrem o sistema — interface (UI) e API — sobre a stack descrit
 
 | Suíte | Ferramenta | Onde fica | Cobre |
 |---|---|---|---|
-| **Interface (UI)** | Playwright | `apps/frontend/tests/` | **3 fluxos críticos** — cadastro/login/logout, criação de receita e detalhe/exclusão (com ingredientes, passos) — em 12 testes com cenários negativos, chromium + firefox |
+| **Interface (UI)** | Playwright | `apps/frontend/tests/` | **3 fluxos críticos** — cadastro/login/logout, criação de receita e detalhe/exclusão (com ingredientes, passos) — em 36 testes com cenários negativos, chromium + firefox |
 | **API** | Postman + Newman | `apps/backend/postman/` | **16 endpoints** em 33 requisições, com verificação de status, corpo e headers, incluindo 7 cenários de erro (400, 401, 403, 404, 409) |
 
 ```bash
@@ -110,12 +110,29 @@ pnpm dlx newman run recipes-app.postman_collection.json \
 
 Detalhes completos de cada suíte (pré-requisitos, variáveis, relatório HTML, cenários e rastreabilidade): [README do frontend](./apps/frontend/README.md) e [README da suíte de API](./apps/backend/postman/README.md).
 
+A **tabela de rastreabilidade** completa (Caso de teste → técnica, risco, pré-condições, passos, resultado esperado e o teste automatizado associado) está em [`docs/rastreabilidade/Matriz - CT's - TestesAutomaticos.xlsx`](./docs/rastreabilidade) — as tabelas resumidas da cobertura por suite estão nos READMEs das suítes e o relatório consolidado de qualidade em [`docs/relatorio-qualidade.md`](./docs/relatorio-qualidade.md).
+
 ### Evidência de execução
 
-Versionadas no repositório, com a última execução local (09/12/2026, ambas verdes):
+Versionadas no repositório, com a última execução local (10/12/2026, todas verdes):
 
-- [`apps/frontend/evidence/`](./apps/frontend/evidence) — JUnit XML + log da suíte de UI: **24 testes, 0 falhas** (12 testes × chromium/firefox).
-- [`apps/backend/postman/evidence/`](./apps/backend/postman/evidence) — JUnit XML + log do Postman CLI: **33/33 requisições, 42/42 asserções, 0 falhas**.
+- [`apps/frontend/evidence/`](./apps/frontend/evidence) — JUnit XML + log da suíte de UI: **72 execuções, 0 falhas** (36 testes × chromium/firefox).
+- [`apps/backend/postman/evidence/`](./apps/backend/postman/evidence) — JUnit XML + log do Newman: **33/33 requisições, 42/42 asserções, 0 falhas**.
+- `postman/evidence/rf04-api-e2e.junit.xml` — JUnit XML da suíte e2e do backend (Vitest + supertest): **72 testes, 0 falhas**.
+- [`apps/backend/evidence/cobertura/`](./apps/backend/evidence/cobertura) — relatório de cobertura (V8) da suíte e2e: **90,93% de statements** global, ≥ 71% em cada módulo testado ([resumo](./apps/backend/evidence/cobertura/README.md)).
+
+## 🎁 Extras (itens opcionais da Entrega Única)
+
+Bônus entregues, cada um com evidência versionada (a nota base + extras fica limitada a 10):
+
+| Item extra | Bônus | Evidência onde está |
+|---|---|---|
+| Testes de unidade | +0,5 | Suíte Vitest do backend — **44 testes em 7 arquivos** cobrindo ≥ 3 módulos (`AuthService`, `UsersService`, `RecipesService`, `JwtAuthGuard`, validadores de DTO): `pnpm test` em `apps/backend/`; specs ao lado do código (`*.spec.ts`). |
+| Cobertura de código | +0,5 | Relatório V8 da suíte e2e: **90,93% de statements** global, todos os módulos testados ≥ 71% — [`apps/backend/evidence/cobertura/`](./apps/backend/evidence/cobertura) (com instruções de reprodução no `README.md` interno). |
+| Mocks ou stubs | +0,25 | Os specs unitários isolam a dependência externa: o banco (`DRIZZLE`) é substituído por stubs encadeados em `users.service.spec.ts`, `recipes.service.spec.ts`, `auth.service.spec.ts` e `jwt-auth.guard.spec.ts` — nenhum Postgres no teste unitário. |
+| Pipeline de CI/CD | +0,75 | GitHub Actions (`.github/workflows/ci.yml`) executando as **duas suítes** (Newman + Playwright) a cada push/PR, com o [badge de status](https://github.com/guighm/recipes-app-2/actions/workflows/ci.yml/badge.svg?branch=trunk) no topo deste README e relatórios publicados como artefatos. |
+| TDD | +0,5 | Histórico de commits mostra os ciclos red→green nas funcionalidades: os testes e2e entraram primeiro alinhados à matriz (`test: alinha as suítes ... aos fluxos da matriz` — **13 testes vermelhos** nos 7 comportamentos divergentes) e, na sequência, um commit por correção (`fix(backend): sanidade de registro…` e `feat(backend): invalidação de sessão com token_version…`); o padrão também aparece nas entregas anteriores (ex.: `test(backend): atualiza testes do modulo 4` → `fix: escopo da listagem de receitas…`). |
+| Relatório de qualidade | +0,5 | [`docs/relatorio-qualidade.md`](./docs/relatorio-qualidade.md) — métricas consolidadas das quatro suítes + cobertura, 8 defeitos encontrados pelos testes com status de correção e análise crítica dos tradeoffs. |
 
 As **duas suítes** também rodam no CI a cada push/PR — GitHub Actions (`.github/workflows/ci.yml`), com badge de status no topo deste README: o job `ui-tests` (Playwright) publica o relatório HTML como artefato e o job `api-tests` (Newman) publica o JUnit XML.
 
@@ -129,7 +146,8 @@ As **duas suítes** também rodam no CI a cada push/PR — GitHub Actions (`.git
 ├── compose.yaml        # stack completa — inclui os composes dos dois apps
 ├── .env.example        # variáveis de ambiente da stack Docker (raiz)
 ├── AGENTS.md           # convenções do monorepo (leia junto com os AGENTS.md dos apps)
-└── docs/               # documentação complementar (reservado; ainda vazio)
+└── docs/               # matriz de rastreabilidade (rastreabilidade/) e
+                         #   relatório de qualidade (relatorio-qualidade.md)
 ```
 
 Cada app tem seu próprio `README.md`, `AGENTS.md`, `compose.yaml`, `.env.example` e `pnpm-lock.yaml` — detalhes de comandos, módulos, rotas e Docker estão neles:
