@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Patch,
   ParseFilePipeBuilder,
+  PayloadTooLargeException,
   Post,
   Res,
   UploadedFile,
@@ -96,12 +97,14 @@ export class UsersController {
   })
   @ApiResponse({
     status: 401,
-    description: 'Missing/invalid access token, or current password is incorrect',
+    description:
+      'Missing/invalid access token, or current password is incorrect',
     type: ErrorResponseDto,
   })
   @ApiResponse({
     status: 409,
-    description: 'New password matches the current or a previously used password',
+    description:
+      'New password matches the current or a previously used password',
     type: ErrorResponseDto,
   })
   async changePassword(
@@ -113,9 +116,12 @@ export class UsersController {
 
   @Post('me/avatar')
   @UseInterceptors(
+    // O backstop do multer fica acima do limite de negócio (5 MB), porque o
+    // `limits.fileSize` do busboy corta ao ATINGIR o limite — um arquivo de
+    // exatamente 5 MB seria rejeitado aqui em vez de pelo validador inclusivo.
     FileInterceptor('file', {
       storage: memoryStorage(),
-      limits: { fileSize: MAX_AVATAR_SIZE_BYTES },
+      limits: { fileSize: MAX_AVATAR_SIZE_BYTES + 1024 * 1024 },
     }),
   )
   @ApiOperation({ summary: "Upload the current user's profile picture" })
@@ -145,6 +151,8 @@ export class UsersController {
   async uploadAvatar(
     @UploadedFile(
       new ParseFilePipeBuilder()
+        // Tipo conferido assinatura binária (magic numbers), não por
+        // extensão nem Content-Type declarado pelo cliente.
         .addFileTypeValidator({
           fileType: /^image\/(jpeg|png|webp|gif)$/,
           overrideMimeType: true,
@@ -154,6 +162,12 @@ export class UsersController {
     file: Express.Multer.File,
     @CurrentUser() user: AuthUser,
   ) {
+    // Limite inclusivo de 5 MB: EXATAMENTE 5 MB é aceito; acima disso, 413.
+    // Fica fora do ParseFilePipe porque o código de erro do pipe é único
+    // (400 para o tipo) — o tamanho precisa do seu próprio 413.
+    if (file.size > MAX_AVATAR_SIZE_BYTES) {
+      throw new PayloadTooLargeException('File is larger than 5MB');
+    }
     return this.usersService.updateAvatar(user.id, file);
   }
 
