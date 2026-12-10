@@ -1,11 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import {
-  IsInt,
-  IsNotEmpty,
-  IsString,
-  MaxLength,
-  Min,
-} from 'class-validator';
+import { IsInt, IsNotEmpty, IsString, MaxLength, Min } from 'class-validator';
 
 const TITLE_MAX_LENGTH = 255;
 const DESCRIPTION_MAX_LENGTH = 2000;
@@ -28,7 +22,11 @@ export class CreateRecipeDto {
   @MaxLength(DESCRIPTION_MAX_LENGTH)
   description!: string;
 
-  @ApiProperty({ example: 30, minimum: 1, description: 'Preparation time in minutes' })
+  @ApiProperty({
+    example: 30,
+    minimum: 1,
+    description: 'Preparation time in minutes',
+  })
   @IsInt()
   @Min(1)
   preparationTime!: number;
@@ -44,7 +42,10 @@ export class CreateRecipeDto {
   @MaxLength(DIFFICULTY_MAX_LENGTH)
   difficulty!: string;
 
-  @ApiProperty({ example: 'https://example.com/images/carbonara.jpg', maxLength: IMAGE_URL_MAX_LENGTH })
+  @ApiProperty({
+    example: 'https://example.com/images/carbonara.jpg',
+    maxLength: IMAGE_URL_MAX_LENGTH,
+  })
   @IsString()
   @IsNotEmpty()
   @MaxLength(IMAGE_URL_MAX_LENGTH)

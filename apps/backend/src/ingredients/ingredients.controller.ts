@@ -19,7 +19,11 @@ export class IngredientsController {
 
   @Post()
   @ApiOperation({ summary: 'Add an ingredient to a recipe' })
-  @ApiResponse({ status: 201, description: 'Ingredient created', type: IngredientDto })
+  @ApiResponse({
+    status: 201,
+    description: 'Ingredient created',
+    type: IngredientDto,
+  })
   @ApiResponse({
     status: 400,
     description: 'Validation failed',
